@@ -1,0 +1,223 @@
+{
+  "roles": [
+    {
+      "title": "Nonprofit program director",
+      "context": "You run job-training programs funded by six grants. You use Claude to draft grant reports, donor letters and program plans. Each funder has its own reporting rules. Participant stories may be published only with signed consent, and your board approves anything that makes a claim about results."
+    },
+    {
+      "title": "Procurement manager",
+      "context": "You buy packaging and logistics services for a food company. You use a Claude Project to compare bids and draft supplier messages. It reads a shared Gmail inbox and a Drive folder through connectors. Contract awards above $50,000 need a decision from a three-person panel."
+    },
+    {
+      "title": "Learning and development designer",
+      "context": "You build training courses for a bank with 4,000 employees. Four designers share one Claude Project. It has Project instructions, a library of source files and a Skill that produces the bank's lesson format. The compliance team must approve any course on regulated topics."
+    },
+    {
+      "title": "Real estate analyst",
+      "context": "You value office buildings for an investment firm. You use Claude for market research, lease summaries and cash-flow models. An investment committee relies on your papers to commit large sums, and deals move quickly. Code execution is available."
+    },
+    {
+      "title": "IT service manager",
+      "context": "You run the help desk for a city government. You are planning how Claude could support it. Staff range from very confident to very worried about AI. City policy classifies data as public, internal or restricted, and it bans restricted data from AI tools."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Learning and development designer",
+      "objective": "5.4",
+      "question": "Over three months, course drafts have slowly changed. They have become longer, they mention a “customer-first pledge” that the bank dropped last year, and they assume that readers are branch staff, even when the course is for head office. No one has edited the instructions or the Skill, and the source files were checked and updated last week. You learn that one designer spent the autumn in this Project building a long series for branch staff that included the old pledge. New chats show the same habits. What is the most likely cause, and what should you do?",
+      "correct": [
+        "Context from the branch series has built up in the Project's memory: review it, remove what no longer applies and retest"
+      ],
+      "wrong": [
+        "The source files still contain the old pledge: search the library again, remove every single mention of it and then retest",
+        "The instructions have lost their effect over time: rewrite them to name each audience and to ban the old pledge",
+        "The Skill is no longer reliable: rebuild the lesson format from a recent course that everyone agrees is good"
+      ],
+      "explanation": "Work through the layers. The instructions and the Skill are unchanged, and the files are current. The gradual change matches a long stretch of work for one audience, which points to accumulated memory. Adding bans to the instructions would fight the symptom while the wrong context remains."
+    },
+    {
+      "role": "Learning and development designer",
+      "objective": "5.1",
+      "question": "The shared Project now serves onboarding courses, anti-fraud training and leadership workshops. The instructions have grown to cover all three, with lines such as “for fraud courses, ignore the paragraph above.” Designers complain that leadership drafts use the warning tone of the fraud courses. All three types of course use the same lesson format. Some source files, such as the bank's glossary, are needed by everyone. What is the best redesign?",
+      "correct": [
+        "Create one Project for each type of course with its own short instructions, and keep the format in the shared Skill"
+      ],
+      "wrong": [
+        "Keep one Project, and reorganize its instructions into three clearly labeled sections, one for each of the types of course",
+        "Create one Project for each type of course, and copy the current instructions into each as a common starting point",
+        "Keep one Project with no instructions, and have the designers describe the tone and the audience in every prompt"
+      ],
+      "explanation": "These are three work streams with different tones and audiences, so they need separate instructions and context. The format is truly common, and the Skill already carries it. Labeled sections keep the conflicting tones in the same context, and copying the tangled instructions triples the problem."
+    },
+    {
+      "role": "Learning and development designer",
+      "objective": "5.3",
+      "question": "One designer, Luis, always gets drafts in an informal style with jokes, although the Project instructions ask for “a clear, professional tone.” The other three designers get the right tone from the same prompts. Luis says that he has never asked for jokes in this Project. He does remember setting his personal preferences in Claude last year to “be playful and use humor,” for his own writing. What is the best solution?",
+      "correct": [
+        "Have Luis change his personal preferences, and make the Project instructions say what a professional tone excludes"
+      ],
+      "wrong": [
+        "Have Luis begin every prompt in the Project with a request for a professional tone and no humor",
+        "Rewrite the Project instructions in stronger language, since they should always cancel out a user's personal preferences",
+        "Move Luis's work to a separate Project with its own instructions, so that the others are not affected"
+      ],
+      "explanation": "Personal preferences work alongside Project instructions, and only one person has the problem, so look at what is personal to him. Making the standard more specific also protects everyone later. Reminders in every prompt depend on memory and discipline, and a separate Project wouldn't change his preferences."
+    },
+    {
+      "role": "Procurement manager",
+      "objective": "5.2",
+      "question": "The Project reads the whole purchasing inbox through the Gmail connector. Asked to summarize the status of the carton tender, Claude mixes in newsletters, an old tender from 2024 and a supplier's marketing offer. The shared Drive folder is no better, since it has five files named “bid final.” You want summaries that rely only on valid bids. New bids arrive daily, so manual uploads are not practical. Which two actions help the most?",
+      "correct": [
+        "Label valid bid emails in Gmail, and have the instructions tell Claude to use only messages with that label",
+        "Keep one current file for each bid in Drive, with the supplier, tender and date in its name, and archive the rest"
+      ],
+      "wrong": [
+        "Connect the calendar as well, so that Claude can work out which tender is active from the meeting dates",
+        "Ask Claude to judge which emails are serious bids, and to leave out any that look like marketing",
+        "Move the summaries to a more capable model, which can separate valid bids from irrelevant messages"
+      ],
+      "explanation": "The problem is noise in the sources, so curate them where they live: mark what is valid, and give each bid one clearly named file. Asking Claude to guess what counts as a bid, with any model, leaves the decision to chance. Another connector adds more material to sort through."
+    },
+    {
+      "role": "Procurement manager",
+      "objective": "2.1",
+      "question": "You ask Claude to compare four logistics bids on price, delivery time and penalties, for the panel. The table is correct. Beneath it, Claude recommends the cheapest bidder and calls it “the clear winner.” You see that this bidder's price excludes fuel surcharges, which the other three include. Claude listed the exclusion in a footnote but didn't adjust the price. The panel meets in an hour and will probably read only the table and the recommendation. What is the right assessment?",
+      "correct": [
+        "Needs revision: put the prices on the same basis, and withdraw the recommendation until that has been done"
+      ],
+      "wrong": [
+        "Ready to use: the table is correct, the exclusion is disclosed in it and the panel makes the final decision",
+        "Needs revision: move the footnote about fuel surcharges into the table, and keep the recommendation",
+        "Needs human correction: the panel should receive only the original bids, without a comparison"
+      ],
+      "explanation": "Every cell can be right while the comparison is wrong, because the prices don't cover the same things. The recommendation rests on that flaw. Making the footnote more visible still leaves a misleading ranking, and giving the panel raw bids would remove useful work that can be fixed."
+    },
+    {
+      "role": "Procurement manager",
+      "objective": "4.2",
+      "question": "To save time, a colleague suggests a new process for tenders. Claude would read the bids, score them against the criteria, choose the winner and send the award and rejection letters. People would step in only if a supplier complained. A typical contract is worth $120,000, and a rejected supplier often can't be brought back. You want to keep most of the time savings. Which version of the process should you propose?",
+      "correct": [
+        "Claude extracts and scores; the panel reviews the evidence and decides; Claude drafts letters that you approve"
+      ],
+      "wrong": [
+        "Claude extracts, scores and decides; the panel is told of each result, and it can object to any of them within two working days",
+        "Claude extracts the data only; the panel scores every bid by hand; you write all of the letters yourself",
+        "Claude extracts, scores and drafts letters; you send them, and the panel reviews all the awards each quarter"
+      ],
+      "explanation": "Contracts above $50,000 need a panel decision, and awards are hard to reverse. Claude can still do the slow parts, which are extraction, first scoring and drafting. A right to object after the decision is not the same as deciding, and doing everything by hand gives up savings for no added control."
+    },
+    {
+      "role": "Nonprofit program director",
+      "objective": "2.3",
+      "question": "Two texts are ready on the same day. The first is an internal planning note that estimates next year's enrollment “at about 300, to be confirmed.” The second is a report to a funder that says “82% of graduates found work within six months.” Claude calculated the 82% with code from your follow-up spreadsheet. You know that 40 graduates never answered the follow-up survey, and that they were left out of the calculation. You have an hour. How should you use it?",
+      "correct": [
+        "Work on the report: settle how to treat the 40 missing graduates, state the basis and get the board's approval"
+      ],
+      "wrong": [
+        "Work on the report: rerun the code to confirm that it gives 82% again, then send the finished report to the funder",
+        "Work on the planning note: replace the estimate with a firm number, since the 82% was computed by code",
+        "Divide the hour equally, since both texts contain figures that someone could later rely on"
+      ],
+      "explanation": "The external claim about results carries the greater risk and needs the board's approval. Code makes the arithmetic exact, but it doesn't decide who should be counted. Running it again would repeat the same choice. The internal note already says that its figure is an estimate."
+    },
+    {
+      "role": "Nonprofit program director",
+      "objective": "1.1",
+      "question": "A foundation wants a two-page report on your welding course. You prompt Claude: “You are an expert grant writer. Write a compelling two-page report on our welding course using the attached data.” The result is warm and persuasive, and it has the right length. The foundation's officer returns it. She needed spending against each budget line, an explanation of any difference above 10% and no promotional language. These rules are in the grant agreement, which you did not attach. What would have improved the first draft the most?",
+      "correct": [
+        "Attaching the agreement and asking for a report that meets its rules, for an officer who checks spending"
+      ],
+      "wrong": [
+        "Asking Claude to act as a grant officer, so that it would write what such a reader normally expects",
+        "Asking for a neutral, factual tone and attaching a past report that another foundation had liked",
+        "Asking Claude to list the questions that a foundation might have before it started writing the report"
+      ],
+      "explanation": "The draft failed because Claude lacked the real requirements and the reader's purpose, and both were in a document you had. A different role or a list of likely questions produces informed guesses. A report that pleased another foundation follows another funder's rules."
+    },
+    {
+      "role": "Nonprofit program director",
+      "objective": "6.2",
+      "question": "For a donor letter, you want Claude to write a story about a participant. You have interview notes with her full name, her town, her medical history and how she found work. She signed a consent form that covers “my first name and my job story.” Your organization allows participant data in its approved Claude workspace if it is needed for the task. A volunteer suggests uploading the full notes and telling Claude what to leave out. What is the best approach?",
+      "correct": [
+        "Prepare a version with only her first name and job story, use that with Claude and check the draft against the consent"
+      ],
+      "wrong": [
+        "Upload the full notes to the approved workspace, and tell Claude to use nothing except her first name and her job story",
+        "Replace her name with an invented one, then upload the full notes, since nobody could identify her from them",
+        "Upload the full notes in an incognito chat, so that her medical history is not kept in Claude's memory"
+      ],
+      "explanation": "The medical history and the town aren't needed for the task, so they shouldn't be shared at all. The consent also limits what may be published, so the draft must be checked against it. Instructions about what to leave out and incognito mode both apply only after everything has been uploaded."
+    },
+    {
+      "role": "Real estate analyst",
+      "objective": "3.2",
+      "question": "You have three tasks today. First, reformat 200 lease dates into one style. Second, test whether a $90 million purchase still works under several combined scenarios for rent, interest rates and vacancies. Third, shorten an email. A colleague uses the most capable model at the highest effort for everything, “because the firm can afford it,” and he often waits for answers. What is the best way to match models to these tasks?",
+      "correct": [
+        "A fast model for the dates and the email, with a check of the dates, and a capable model at higher effort for the scenarios"
+      ],
+      "wrong": [
+        "The most capable model for all three, since a wrong lease date could affect a valuation as much as a wrong scenario",
+        "A fast model for all three, since code execution does the calculations in the scenarios whichever model is used",
+        "A capable model at higher effort for the dates and the scenarios, since both involve data, and a fast one for the email"
+      ],
+      "explanation": "Match the model to the difficulty and the stakes. Reformatting dates is simple and easy to check, so a check protects against errors better than a slower model. The scenarios need careful reasoning about how the factors interact. Code handles arithmetic but doesn't choose sound assumptions."
+    },
+    {
+      "role": "Real estate analyst",
+      "objective": "2.4",
+      "question": "The investment committee meets in two days. It wants your valuation in the firm's standard Word format, the cash-flow model as a working spreadsheet and the two or three assumptions that matter most. Claude has produced a long, accurate chat answer with the reasoning, a table of results computed by code and 14 assumptions. Committee members usually have ten minutes to read each paper. What should you prepare?",
+      "correct": [
+        "A short paper in the standard format that leads with the result and the key assumptions, plus the spreadsheet"
+      ],
+      "wrong": [
+        "The full chat answer pasted into the standard format, so that the committee can follow all of the reasoning",
+        "An interactive Artifact with sliders for all 14 assumptions, so that members can explore the model themselves",
+        "A short paper in the standard format with the results table, leaving the spreadsheet available on request"
+      ],
+      "explanation": "The committee named two formats and a focus, and it has ten minutes. Select and lead with what matters, and deliver the working model that was asked for. The full answer is accurate but not adapted. Sliders may look impressive but replace what was requested and bury the key assumptions."
+    },
+    {
+      "role": "Real estate analyst",
+      "objective": "4.1",
+      "question": "You need a recommendation on whether to buy an office building. In one prompt, you ask Claude to research the market, model the cash flow from the rent roll and recommend a decision. The answer recommends buying. When you read closely, the rent growth in the model is 4%, while the research section cites sources that expect 1% to 2%. Nobody chose the 4%. How should you rebuild the work?",
+      "correct": [
+        "Agree on the question, research with sources, fix the assumptions from that research, model with code, then recommend"
+      ],
+      "wrong": [
+        "Keep the single prompt, but tell Claude to use 1.5% rent growth, then read the new recommendation closely again",
+        "Run the model first to see which growth rate makes the purchase work, then do research on whether that rate is realistic",
+        "Ask for the research, the model and the recommendation in three separate chats, then combine the three answers"
+      ],
+      "explanation": "The stages weren't linked, so an assumption slipped in without any source. Sequencing the work, with assumptions set from the evidence before modeling, closes that gap. Correcting one number leaves others unexamined. Starting from the rate that makes the deal work invites a search for support."
+    },
+    {
+      "role": "IT service manager",
+      "objective": "4.4",
+      "question": "You present a plan for Claude to draft answers to common help-desk questions. One department head says, “So it will fix our ticket backlog by itself.” Another says, “These tools make things up, so we can't let them near the public.” In your test, staff accepted 70% of the drafts with small edits, corrected 25% and rejected 5%. Every answer was read by a person before it was sent. Which reply deals fairly with both of them?",
+      "correct": [
+        "“It drafts most answers well, but about 3 in 10 needed real changes, so staff will keep reading every answer.”"
+      ],
+      "wrong": [
+        "“It gets 95% of answers right, so staff will need to check only the difficult ones once the system has settled in.”",
+        "“It does make things up, so we will use it only for internal notes and keep it away from all answers.”",
+        "“It is accurate if the questions are clear, so we will train people to write better tickets first.”"
+      ],
+      "explanation": "The fair reply uses the test results for both the benefit and the limit. The 95% figure counts answers that had to be corrected as if they were right. Restricting Claude to internal notes ignores evidence that the supervised process worked."
+    },
+    {
+      "role": "IT service manager",
+      "objective": "6.1",
+      "question": "A vendor offers a connector that links Claude to your ticket system. It would let Claude read and close tickets. Some tickets contain restricted data, such as police case numbers. The vendor is new, has no security documents to show and says that “Claude is safe, so the connector is safe.” The help desk is keen to start on Monday. What is the best decision?",
+      "correct": [
+        "Don't connect it: have security review the vendor and the access, and keep restricted tickets out of reach"
+      ],
+      "wrong": [
+        "Connect it with read access only, since the main risk is that Claude could close a ticket by mistake",
+        "Connect it on Monday, and tell Claude in the instructions to skip any tickets with police case numbers",
+        "Connect it for a two-week trial with three trusted staff members, then make the decision based on their experience"
+      ],
+      "explanation": "A connector has its own risks, whatever the qualities of Claude. Here the provider is unproven and the data includes a class that policy bans from AI tools. Read access is enough to expose that data. An instruction to skip tickets isn't an access control, and a trial would expose real data from the first day."
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+[
+  {
+    "objective": "1.1",
+    "question": "A marketing coordinator types “Write something about our new scheduling app” and gets a generic paragraph. Which rewrite is most likely to produce a usable first draft?",
+    "correct": [
+      "“Write a 120-word email inviting current clinic customers to try our scheduling app. Stress fewer no-shows. Friendly tone.”"
+    ],
+    "wrong": [
+      "“Write something truly excellent and highly engaging about our new scheduling app that will impress everyone who reads it.”",
+      "“You are the world's best copywriter. Write about our new scheduling app and make sure it is the best work you can do.”",
+      "“Write something about our new scheduling app. Think very carefully and do not let it sound generic this time around.”"
+    ],
+    "explanation": "The strong rewrite names the format, length, audience, message and tone. The others add praise, a role or effort words, but Claude still doesn't know who the text is for or what it must achieve."
+  },
+  {
+    "objective": "1.1",
+    "question": "An analyst wants Claude to summarize a 30-page vendor contract for a finance director who cares only about payment terms and termination. What should the prompt include that Claude cannot know by default?",
+    "correct": [
+      "Who the reader is and which clauses matter to them"
+    ],
+    "wrong": [
+      "An explanation of what a vendor contract usually contains",
+      "A reminder that Claude should read the complete document",
+      "A request that Claude summarize as well as it possibly can"
+    ],
+    "explanation": "Claude already knows what contracts contain. It doesn't know this reader or their priorities, and that is the context that shapes a useful summary."
+  },
+  {
+    "objective": "1.2",
+    "question": "A team lead needs a competitor report that gathers facts, compares products and recommends a response. Asking for it all in one prompt keeps giving shallow results. What should the lead do?",
+    "correct": [
+      "Split it into stages and check each result before the next prompt"
+    ],
+    "wrong": [
+      "Ask for the same full report again but at roughly twice the length",
+      "Run the single prompt three times and keep the longest of the answers",
+      "Open three separate chats and ask each of them for the whole report"
+    ],
+    "explanation": "Multi-part work improves when it is staged, with a check between steps so errors don't carry forward. Longer or repeated versions of the same overloaded prompt keep the same weakness."
+  },
+  {
+    "objective": "1.3",
+    "question": "Claude returns an accurate summary in long paragraphs. The user wanted a table, but the prompt never mentioned layout. What is the cause of the weak result?",
+    "correct": [
+      "The prompt left out the required output format"
+    ],
+    "wrong": [
+      "The model is not able to produce tables",
+      "The source text was too long for a table",
+      "Claude's memory holds an old preference"
+    ],
+    "explanation": "This is a specification gap. The content is right, and the missing piece is an instruction the user never gave. Asking for a table with named columns fixes it."
+  },
+  {
+    "objective": "1.3",
+    "question": "After twelve corrections in one chat, Claude keeps mixing an abandoned first approach with the new one. What is the best next step?",
+    "correct": [
+      "Start a new chat with one clean prompt stating the current requirements"
+    ],
+    "wrong": [
+      "Repeat the latest correction in capital letters so that it stands out more",
+      "Keep correcting in the same chat, since more turns always improve the result",
+      "Accept the mixed draft, because Claude has clearly reached its limit on this"
+    ],
+    "explanation": "The old approach is still in the conversation and keeps influencing the output. A fresh chat with the settled requirements removes that clutter."
+  },
+  {
+    "objective": "2.1",
+    "question": "A brief for an event invitation requires the venue, the agenda and an RSVP date. Claude's draft reads beautifully but has no RSVP date. How should it be classified?",
+    "correct": [
+      "Needs revision, because a stated requirement is missing"
+    ],
+    "wrong": [
+      "Ready to send, because the quality of the writing is high",
+      "Unusable, because one omission means none of it can be trusted",
+      "Ready to send, because guests can always ask about the date"
+    ],
+    "explanation": "Judge the output against its requirements, not its polish. One missing item calls for a revision. It doesn't call for discarding the draft."
+  },
+  {
+    "objective": "2.2",
+    "question": "Claude's draft cites “Harmon & Lee, 2021,” a journal article the user has never seen. What should the user do before relying on it?",
+    "correct": [
+      "Look the article up and confirm that it supports the claim"
+    ],
+    "wrong": [
+      "Ask Claude whether it is confident that the citation is real",
+      "Keep it, because a named author and year show it is genuine",
+      "Change the wording to “studies show” and drop the citation"
+    ],
+    "explanation": "Fabricated citations look just like real ones. Only checking outside Claude confirms that the article exists and says what is claimed. Removing the citation hides the problem and leaves the claim unverified."
+  },
+  {
+    "objective": "2.2",
+    "question": "Claude has summarized an uploaded report. Which of these is the strongest warning sign of invented detail?",
+    "correct": [
+      "A precise figure that does not appear anywhere in the report"
+    ],
+    "wrong": [
+      "A sentence that rewords one of the main findings of the report",
+      "A section that is shorter than the matching chapter of the report",
+      "A heading that differs from the one that is used in the report"
+    ],
+    "explanation": "A specific number with no basis in the source is a classic hallucination signal. Rewording, shortening and new headings are normal parts of summarizing."
+  },
+  {
+    "objective": "2.3",
+    "question": "Which of these Claude-assisted outputs needs the most thorough human review?",
+    "correct": [
+      "A benefits notice that will go to every employee"
+    ],
+    "wrong": [
+      "A list of possible names for an internal chat channel",
+      "A rough first outline that only its author will read",
+      "A set of icebreaker questions for a team meeting"
+    ],
+    "explanation": "Review depth follows the consequence of an error. People make health and money decisions from a benefits notice, while the others are low-stakes and easy to change."
+  },
+  {
+    "objective": "2.3",
+    "question": "A support rep asks Claude to draft a reply to a warranty complaint. The draft includes a sentence accepting legal liability, which the rep has no authority to do. What should happen next?",
+    "correct": [
+      "Send the liability wording to the legal or claims owner first"
+    ],
+    "wrong": [
+      "Send the reply, since Claude wrote the sentence with confidence",
+      "Ask Claude to make the sentence sound less legal, then send it",
+      "Send the reply with a line saying that an AI helped to write it"
+    ],
+    "explanation": "The issue is accountability. A statement that binds the company goes to the person with authority over it. Softer wording or an AI disclosure doesn't give the rep that authority."
+  },
+  {
+    "objective": "2.4",
+    "question": "A manager needs exact regional totals from a CSV file with 4,000 rows. Which approach fits best?",
+    "correct": [
+      "Have Claude run code on the file to compute the totals"
+    ],
+    "wrong": [
+      "Ask Claude to read the rows and state the totals in its reply",
+      "Paste the rows in batches and add up the subtotals by hand",
+      "Ask the question twice and use a total that appears both times"
+    ],
+    "explanation": "Exact computation should be done by code, which calculates every row the same way each time. Figures written directly in prose can be plausible but wrong, and repetition doesn't prove them."
+  },
+  {
+    "objective": "2.4",
+    "question": "Claude wrote an accurate technical summary for engineers. The same content now has to go into a customer newsletter. What is the best next step?",
+    "correct": [
+      "Rewrite it for general readers and cut the internal detail"
+    ],
+    "wrong": [
+      "Publish it unchanged so that no technical accuracy is lost",
+      "Add a glossary of forty terms underneath the original text",
+      "Shorten it by deleting every second paragraph of the text"
+    ],
+    "explanation": "Good content for one audience can be unfit for another. Adapting means choosing what customers need and saying it in their terms, not trimming blindly or adding a glossary."
+  },
+  {
+    "objective": "3.1",
+    "question": "A coordinator writes the same type of briefing every week from the same reference documents and rules. Which setup fits best?",
+    "correct": [
+      "A Project with the documents and the rules saved in it"
+    ],
+    "wrong": [
+      "A new chat each week with all the documents uploaded again",
+      "An incognito chat, so that earlier work does not interfere",
+      "A single long chat that is reused throughout the whole year"
+    ],
+    "explanation": "Projects exist for ongoing work that reuses the same knowledge and instructions. Re-uploading wastes effort, and one year-long chat gathers clutter."
+  },
+  {
+    "objective": "3.1",
+    "question": "A policy officer needs an up-to-date overview of new packaging rules, drawn from many public sources, with citations. Which capability fits best?",
+    "correct": [
+      "Research, which runs many searches and cites its sources"
+    ],
+    "wrong": [
+      "A Skill that formats reports to match the company template",
+      "Memory, which recalls what the user said in earlier chats",
+      "An Artifact, which shows a finished document beside the chat"
+    ],
+    "explanation": "The need is current, multi-source, cited information, which is what research does. The other features handle formatting, recall and presentation."
+  },
+  {
+    "objective": "3.2",
+    "question": "A team must tag hundreds of short support tickets into five obvious categories, quickly and at low cost. Which choice is most suitable?",
+    "correct": [
+      "A faster, lower-cost model, checked on a sample first"
+    ],
+    "wrong": [
+      "The most capable model at its very highest effort setting",
+      "The most capable model, as accuracy must always come first",
+      "Whichever model was released most recently, at any cost"
+    ],
+    "explanation": "Simple, high-volume work suits a faster tier, and a sample check confirms the quality is good enough. Paying for deep reasoning adds cost and delay with little benefit."
+  },
+  {
+    "objective": "3.2",
+    "question": "A planner needs a supply plan that balances many conflicting constraints. Quality matters far more than speed. Which choice is most suitable?",
+    "correct": [
+      "A more capable model with a higher effort level"
+    ],
+    "wrong": [
+      "The fastest model available at its lowest effort level",
+      "Any model at all, because every tier reasons equally well",
+      "The fastest model, with the word “urgent” in the prompt"
+    ],
+    "explanation": "Complex reasoning with several constraints is where a capable tier and higher effort earn their extra time and cost."
+  },
+  {
+    "objective": "3.3",
+    "question": "A director wants to think through a one-off idea that company policy allows her to discuss with Claude. She does not want it in her chat history or in Claude's memory. What should she use?",
+    "correct": [
+      "An incognito chat for that session"
+    ],
+    "wrong": [
+      "A normal chat, asking Claude to forget it",
+      "A Project that is named “Private”",
+      "A normal chat, clearing the browser history"
+    ],
+    "explanation": "Incognito chats aren't saved to chat history or memory. Naming a Project “Private” or clearing the browser changes neither."
+  },
+  {
+    "objective": "4.1",
+    "question": "A manager wants Claude's help with a market-entry report from start to finish. What should come first?",
+    "correct": [
+      "Define the decision, the audience and what success looks like"
+    ],
+    "wrong": [
+      "Choose the slide template and the color theme for the report",
+      "Ask Claude for its final recommendation straight away",
+      "Collect as many files as possible and upload all of them"
+    ],
+    "explanation": "Requirements come before research. Without a clear decision and audience, neither the research nor the analysis can be aimed properly."
+  },
+  {
+    "objective": "4.1",
+    "question": "Claude has helped a team gather cited research and compute the key figures with code. What turns this material into an actionable plan?",
+    "correct": [
+      "Synthesis into recommendations with owners and dates"
+    ],
+    "wrong": [
+      "A second round of research on exactly the same questions",
+      "A longer appendix with all of the raw search results in it",
+      "A reformatted version of the same tables of figures"
+    ],
+    "explanation": "Synthesis connects the evidence to decisions and says who does what by when. More raw material or new formatting doesn't create a plan."
+  },
+  {
+    "objective": "4.2",
+    "question": "Which of these tasks should stay with a person?",
+    "correct": [
+      "Telling an employee that their role is being cut"
+    ],
+    "wrong": [
+      "Turning meeting notes into a list of action items",
+      "Drafting three subject lines for a newsletter",
+      "Reformatting a supplier list into a clean table"
+    ],
+    "explanation": "The conversation is high-stakes and needs empathy and accountability. The others are low-risk drafting or formatting that a person can quickly check."
+  },
+  {
+    "objective": "4.2",
+    "question": "A support team wants Claude to help with refund requests. Refunds over $500 cannot be reversed once they are issued. Which division of work is best?",
+    "correct": [
+      "Claude drafts, and a person approves every large refund"
+    ],
+    "wrong": [
+      "Claude issues every refund, and a person reads a monthly log",
+      "People write everything, because refunds involve money",
+      "Claude decides the large refunds, and people do the small ones"
+    ],
+    "explanation": "Irreversible steps need human approval before they happen. A monthly log finds mistakes too late, and banning Claude from drafting gives up a safe benefit."
+  },
+  {
+    "objective": "4.3",
+    "question": "Every Monday an employee retypes the same 400-word procedure to get a status report in the right format. What is the best improvement?",
+    "correct": [
+      "Package the procedure as a Skill that can be reused"
+    ],
+    "wrong": [
+      "Save the best past report and ask for “one like this”",
+      "Ask a colleague to type the procedure on alternate weeks",
+      "Shorten the procedure to one line to save typing time"
+    ],
+    "explanation": "A Skill stores a repeatable procedure that Claude can apply each time. “One like this” leaves Claude to guess the rules, and a one-line version loses them."
+  },
+  {
+    "objective": "4.3",
+    "question": "An employee is handing a Claude-based workflow to a colleague who will own it. What is most useful to include?",
+    "correct": [
+      "The instructions, the sources, the checks and the known limits"
+    ],
+    "wrong": [
+      "A link to the longest chat in which the workflow once succeeded",
+      "The name of the model that was used the last time it was run",
+      "An assurance that the workflow no longer needs any checking"
+    ],
+    "explanation": "A new owner needs to run the workflow, judge its output and know where it can fail. An old chat shows one result without explaining the process."
+  },
+  {
+    "objective": "4.4",
+    "question": "An executive who is new to AI asks, “So Claude is never wrong?” Which answer is best?",
+    "correct": [
+      "“It is strong at drafting and analysis, but people still verify key facts.”"
+    ],
+    "wrong": [
+      "“Correct. It has been trained on so much text that errors no longer occur.”",
+      "“It is wrong so often that we should use it only for checking spelling.”",
+      "“It is never wrong, provided that the prompt has been written well enough.”"
+    ],
+    "explanation": "A fair answer states real strengths and the oversight that remains. The others overstate or understate what Claude can do."
+  },
+  {
+    "objective": "5.1",
+    "question": "Every chat in a team's Project should use British spelling and the same report structure. Where should this rule go?",
+    "correct": [
+      "In the Project instructions"
+    ],
+    "wrong": [
+      "In the first message of each chat",
+      "In the file name of each upload",
+      "In a reply to Claude's first draft"
+    ],
+    "explanation": "Project instructions apply to every chat in the Project. Relying on people to repeat the rule leads to inconsistent results."
+  },
+  {
+    "objective": "5.1",
+    "question": "A consultant serves two competing clients and must never mix their information. Which setup is best?",
+    "correct": [
+      "A separate Project for each client"
+    ],
+    "wrong": [
+      "One Project with the files labeled by client",
+      "One long chat that names the client in each prompt",
+      "One Project with instructions to avoid any mix-ups"
+    ],
+    "explanation": "Separate Projects keep knowledge, instructions and chats apart. Labels and reminders still leave both clients' material in the same workspace."
+  },
+  {
+    "objective": "5.2",
+    "question": "A team's price list lives in Google Drive and changes every week. The team's Project uses an uploaded copy that is often out of date. What is the best fix?",
+    "correct": [
+      "Connect Google Drive so that Claude reads the current file"
+    ],
+    "wrong": [
+      "Upload every weekly version and keep all of the old ones too",
+      "Paste the whole price list into the Project instructions",
+      "Ask Claude to estimate how prices have changed since then"
+    ],
+    "explanation": "A connector suits sources that change often, because Claude works from the live file. Keeping every old version makes it more likely that Claude uses the wrong one."
+  },
+  {
+    "objective": "5.3",
+    "question": "A Project is used to write weekly articles. Which item belongs in the individual prompt and not in the Project instructions?",
+    "correct": [
+      "The topic and the deadline of this week's article"
+    ],
+    "wrong": [
+      "The house style that all of the articles must follow",
+      "The audience that every article is written for",
+      "The rule that each claim must have a linked source"
+    ],
+    "explanation": "Persistent instructions hold what stays the same. Details that change with each request belong in the prompt."
+  },
+  {
+    "objective": "5.4",
+    "question": "A Project that answers staff questions has started quoting last year's travel policy. Its instructions have not changed. What should be checked first?",
+    "correct": [
+      "Whether the old policy file is still in the knowledge"
+    ],
+    "wrong": [
+      "Whether the effort level of the model is set too low",
+      "Whether staff are writing their prompts politely enough",
+      "Whether the instructions contain a spelling mistake"
+    ],
+    "explanation": "Outdated facts point to outdated knowledge. Effort affects how hard Claude reasons, not which version of the policy it has been given."
+  },
+  {
+    "objective": "6.1",
+    "question": "Which of these proposed uses of Claude is inappropriate?",
+    "correct": [
+      "Generating fake customer reviews to post online"
+    ],
+    "wrong": [
+      "Drafting replies to real reviews for a manager to edit",
+      "Summarizing real customer reviews for a product team",
+      "Sorting real customer reviews by the topic they raise"
+    ],
+    "explanation": "Fake reviews deceive the public, and no safeguard makes that acceptable. The other uses work with real reviews for legitimate purposes."
+  },
+  {
+    "objective": "6.2",
+    "question": "A manager wants Claude to find themes in a file of complaints. The file includes customer names and phone numbers, which the task does not need. What should the manager do?",
+    "correct": [
+      "Remove the names and numbers before uploading the file"
+    ],
+    "wrong": [
+      "Upload the file, then tell Claude to ignore the names",
+      "Upload the file, then delete the chat when the work is done",
+      "Upload the file, since summaries rarely repeat any names"
+    ],
+    "explanation": "Protection has to come before the upload. Once the file is shared, telling Claude to ignore data or deleting the chat can't undo the exposure."
+  },
+  {
+    "objective": "6.2",
+    "question": "An employee is unsure whether a document marked “Restricted” may be used with Claude. What should the employee do?",
+    "correct": [
+      "Check the company's AI and data policy, or ask the policy owner"
+    ],
+    "wrong": [
+      "Upload it, since the company is already paying for Claude",
+      "Upload it in an incognito chat, which needs no approval",
+      "Retype the main parts so that no file is actually uploaded"
+    ],
+    "explanation": "Organizational policy decides what may be shared. A paid plan, incognito mode or retyping doesn't change how the information is classified."
+  },
+  {
+    "objective": "6.1",
+    "question": "A colleague finds a free Skill on an unfamiliar website and wants to install it for client work. What is the best response?",
+    "correct": [
+      "Review its contents and source, and get approval first"
+    ],
+    "wrong": [
+      "Install it, because Anthropic checks every available Skill",
+      "Install it now and remove it if something goes wrong later",
+      "Install it on someone else's account to try it out first"
+    ],
+    "explanation": "A third-party Skill can contain instructions and scripts, so its source and contents matter. Testing it on another account moves the risk to someone else."
+  },
+  {
+    "objective": "6.3",
+    "question": "Company policy clearly says that AI-assisted client reports must carry a disclosure. A new hire who was never shown the policy leaves it out. What kind of gap is this?",
+    "correct": [
+      "A training gap, closed by teaching the existing rule"
+    ],
+    "wrong": [
+      "A policy gap, closed by writing an additional rule",
+      "A model gap, closed by moving to a more capable tier",
+      "No gap at all, because the report itself was accurate"
+    ],
+    "explanation": "The rule exists and is clear, but the person didn't know it. That calls for training. A policy gap would mean the rule was missing or unclear."
+  },
+  {
+    "objective": "6.3",
+    "question": "A recruiter notices that a Claude-assisted shortlist seems to rank applicants from one university lower without a clear reason. What should the recruiter do?",
+    "correct": [
+      "Pause its use and check the criteria and results for bias"
+    ],
+    "wrong": [
+      "Keep using it, because software cannot have preferences",
+      "Raise the scores of those applicants by a fixed amount",
+      "Ask Claude to confirm that its ranking was a fair one"
+    ],
+    "explanation": "Possible bias in a decision about people calls for stopping and investigating. A blanket adjustment hides the cause, and Claude's own assurance isn't evidence."
+  }
+]

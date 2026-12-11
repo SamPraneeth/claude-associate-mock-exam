@@ -1,0 +1,12 @@
+{
+  "name": "claude-associate-mock-exams",
+  "version": "2.0.0",
+  "description": "Timed practice tests for the Claude Certified Associate - Foundations (CCAO-F) exam",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.js",
+    "build": "node scripts/check.js && node scripts/build.js",
+    "test": "python3 tests/play_through.py && python3 tests/sync.py"
+  }
+}

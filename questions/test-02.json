@@ -1,0 +1,223 @@
+{
+  "roles": [
+    {
+      "title": "Customer support lead",
+      "context": "You lead 24 support agents at a software company. Agents use a shared Claude Project to draft answers to customers. It contains Project instructions, uploaded help articles and a Skill that applies the reply template. Agents may send routine answers themselves. Security incidents and refunds above $200 must go to a supervisor."
+    },
+    {
+      "title": "Operations manager",
+      "context": "You manage two factories that make kitchen equipment. You use Claude to analyze downtime logs, write procedures and prepare shift briefings. Many operators read English as a second language. A mistake in a safety procedure could injure someone, and the safety engineer owns every such document."
+    },
+    {
+      "title": "Legal operations coordinator",
+      "context": "You support a team of eight in-house lawyers. You use Claude to organize contracts, compare clauses and draft summaries. You are not a lawyer. Company policy says that only a lawyer may give a legal opinion or approve wording that will be sent to another party."
+    },
+    {
+      "title": "University program administrator",
+      "context": "You run admissions and student communications for a master's program. You share a Claude Project with three colleagues. Some source documents are in Google Drive folders with different access rights. Student records are confidential and may be used with Claude only if they have been de-identified."
+    },
+    {
+      "title": "Sales director",
+      "context": "You lead a team of 15 salespeople who sell industrial sensors. You use Claude to prepare account plans, proposals and forecasts. Your vice president is new to AI, enthusiastic and eager to announce results to the whole company."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Customer support lead",
+      "objective": "5.4",
+      "question": "This week agents report two problems. First, every draft now ends with two signature blocks. Second, when Dana uses the Project, her drafts call the product by a nickname that only her own brainstorming chats have ever used. Nobody else sees the nickname, but everyone sees the double signature. The help articles and the Project instructions, which already include a signature, have not changed in months. The template Skill was updated on Monday and now adds a signature as well. Which response addresses both problems?",
+      "correct": [
+        "Remove the signature from either the Skill or the instructions, and have Dana correct what Claude has remembered for her"
+      ],
+      "wrong": [
+        "Remove the signature from either the Skill or the instructions, and add a list of the approved product names for everyone",
+        "Restore last week's version of the Skill, since both of the problems were first reported after Monday's update",
+        "Rewrite the instructions to allow one signature and ban nicknames, since they apply to every chat in the Project"
+      ],
+      "explanation": "Use scope to separate the causes. Everyone sees the double signature, and two shared layers now add one. Only Dana sees the nickname, so it comes from something personal to her, such as memory. Banning nicknames for everyone treats the symptom and leaves the wrong memory in place."
+    },
+    {
+      "role": "Customer support lead",
+      "objective": "2.3",
+      "question": "On a busy morning, Claude has drafted four replies that are ready to go: (1) how to reset a password, (2) an apology for a late response, (3) confirmation that a customer's data “was not affected” by last night's security incident and (4) a list of keyboard shortcuts taken from a help article. An agent has read all four and found them clear and polite. She has time to look closely at only one before her shift ends. The incident report has not been published yet. What should she do?",
+      "correct": [
+        "Hold the third reply and pass it to a supervisor, because the claim is serious and nothing yet supports it"
+      ],
+      "wrong": [
+        "Check the fourth reply against the help article, because it contains the most details that could be wrong",
+        "Send the third reply with “as far as we know” added, because the customer is worried and needs an answer",
+        "Check the third reply by asking Claude what it based the statement on, then send it if the answer is clear"
+      ],
+      "explanation": "The third reply makes a high-stakes promise that no available source supports, and the team's rule sends security matters to a supervisor. A hedge doesn't make an unsupported statement safe. The shortcuts contain more details, but an error there does little harm."
+    },
+    {
+      "role": "Customer support lead",
+      "objective": "5.3",
+      "question": "You want every agent's drafts to follow three rules: never promise a release date, always link the relevant help article and ask for the customer's software version if it is missing. A colleague says that she set this up last week. You find that she typed the rules into the Project's description, below its name. Agents still receive drafts that promise dates and have no links. She suggests making the wording stronger. What is the best fix?",
+      "correct": [
+        "Move the three rules into the Project instructions, then test them on requests that used to go wrong"
+      ],
+      "wrong": [
+        "Keep the rules in the description but state them as strict requirements, then test them in the same way",
+        "Add the three rules to each help article, so that Claude reads them whenever it retrieves an article",
+        "Ask the agents to paste the three rules into each request, since descriptions apply only to new chats"
+      ],
+      "explanation": "A Project's description helps people understand its purpose. Standing rules for Claude belong in the Project instructions, which apply to every chat there. Stronger wording in the wrong place has no effect, and repeating the rules in every article or prompt is fragile."
+    },
+    {
+      "role": "Operations manager",
+      "objective": "2.4",
+      "question": "Claude has written an accurate four-page analysis of why line 3 keeps stopping. The main cause is that a guide rail slips when operators skip a two-minute check at the start of the shift. The plant director has approved the finding. Tomorrow at 6 a.m. you have three minutes with 30 operators on a noisy floor, and afterward a notice will hang beside the machine. How should you adapt the analysis?",
+      "correct": [
+        "Say what to check, when and why in a few plain sentences, and make the notice a short illustrated checklist"
+      ],
+      "wrong": [
+        "Read out the summary section of the analysis, and hang all four pages beside the machine for reference",
+        "Present the downtime figures for each shift, so that the operators see which teams skip the check most often",
+        "Email the analysis to all of the operators tonight, so that the three minutes can be used for questions"
+      ],
+      "explanation": "Operators need the action, the moment and the reason, in language and a format that work on a noisy floor. The summary was written for managers. Comparing shifts in public turns a simple fix into blame and still doesn't show anyone how to do the check."
+    },
+    {
+      "role": "Operations manager",
+      "objective": "1.2",
+      "question": "You need a new cleaning procedure for a machine that has blades. The inputs are the manufacturer's 90-page manual, your old procedure and notes from three operators. Your first attempt asked Claude to read everything and write the final procedure. The result was fluent, but it left out a lockout step that is in the manual. The safety engineer can give you one hour this week. Which plan makes the best use of that hour?",
+      "correct": [
+        "Extract every safety step with its page number, have the engineer check that list, then draft from the approved list"
+      ],
+      "wrong": [
+        "Draft the full procedure again with a stronger prompt, then have the engineer read the finished document for errors",
+        "Have the engineer write the safety steps from experience, then ask Claude to add the cleaning steps around them",
+        "Draft the procedure in three separate chats, then have the engineer pick the version that looks the most complete"
+      ],
+      "explanation": "The failure was an omission during extraction, which is hard to notice in a fluent final text. Checking a list with page numbers puts scarce expert time where the error arises, before it spreads. A missing step could be missing from all three drafts."
+    },
+    {
+      "role": "Legal operations coordinator",
+      "objective": "2.1",
+      "question": "A lawyer asks for a table showing the notice period in each of 60 supplier contracts, because she must decide today which ones to end before they renew. Claude's table has 60 rows, and the 10 that you spot-check are correct. You then notice that 7 of the contracts have later amendments, stored in a separate folder that Claude was never given. Some of those amendments change the notice period. The lawyer is waiting. How should you describe the table to her?",
+      "correct": [
+        "Not ready: the figures match the files Claude was given, but 7 rows may be wrong until the amendments are checked"
+      ],
+      "wrong": [
+        "Ready: all 60 rows are filled in, and a spot check of 10 contracts found no differences at all from the source files",
+        "Ready with a note: say that the table was produced by AI, and that a lawyer should verify anything important",
+        "Not usable: the errors show that contract data should be extracted by a person and not by Claude"
+      ],
+      "explanation": "The table is faithful to incomplete sources, which makes it wrong for this purpose. A spot check against the same incomplete files can't reveal that. A general AI disclaimer hides a specific, known gap that the lawyer can act on. The extraction itself worked well."
+    },
+    {
+      "role": "Legal operations coordinator",
+      "objective": "6.1",
+      "question": "Four ideas are on your list. A: Claude sorts incoming contracts by type, and you check the results. B: Claude drafts clause summaries, and a lawyer approves them before anyone relies on them. C: Claude tells business teams in chat whether a contract term is legally acceptable, so that they don't have to wait for a lawyer. D: Claude lists the differences between two versions of a contract for a lawyer to assess. Which idea is inappropriate as designed, and why?",
+      "correct": [
+        "C, because business teams would act on a legal opinion that no lawyer has given or approved"
+      ],
+      "wrong": [
+        "B, because summarizing a clause is itself a form of legal advice, whoever approves it afterward",
+        "D, because comparing contract versions requires legal judgment that Claude is not able to exercise",
+        "A, because a coordinator who is not a lawyer should not check how contracts have been classified"
+      ],
+      "explanation": "Policy reserves legal opinions for lawyers. C removes the lawyer exactly where the opinion is given. In B and D, Claude prepares material and a lawyer keeps the judgment. Sorting by type in A is low-risk and is checked."
+    },
+    {
+      "role": "University program administrator",
+      "objective": "5.2",
+      "question": "Your Project reads the admissions handbook from Google Drive through a connector. You and Priya get correct answers about scholarship rules. When Tom asks the same question in the same Project, Claude says that it can't find any scholarship rules. The instructions are identical for all of you, and the handbook has not changed. You learn that the scholarship chapter is in a subfolder that only you and Priya can open. Tom's role requires him to answer these questions. What is the best fix?",
+      "correct": [
+        "Have the folder's owner give Tom access to the subfolder, since the connector only reaches what each user can open"
+      ],
+      "wrong": [
+        "Have Tom disconnect and reconnect Google Drive, since his connection must have missed part of the handbook",
+        "Add the scholarship rules to the Project instructions, so that everyone gets them without opening the subfolder",
+        "Have Priya answer the scholarship questions, since access rights in Drive should not be changed for Claude's sake"
+      ],
+      "explanation": "A connector works with the permissions of the person using it. The same question can therefore get different answers from people with different access. Tom needs these rules for his role, so fix his access at the source. Copying the rules into the instructions creates a second version that will go out of date."
+    },
+    {
+      "role": "University program administrator",
+      "objective": "2.2",
+      "question": "For a brochure, Claude writes a paragraph from 40 anonymous survey comments that you uploaded. It contains this sentence: “As one graduate put it, ‘This program gave me the confidence to lead my first team.’” You like the line, and several comments do mention confidence and leadership. When you search the comments for the quotation, you can't find it. The closest comment says, “I feel more confident now, and I manage two people.” What should you do?",
+      "correct": [
+        "Replace the line with a real comment, quoted exactly, or describe the theme without quotation marks"
+      ],
+      "wrong": [
+        "Keep the line, because it combines what several graduates really said and nobody is named in it",
+        "Keep the line but add “paraphrased” after it, because the closest comment expresses much the same idea",
+        "Ask Claude which comment the line came from, and keep the line if it names a comment that exists"
+      ],
+      "explanation": "Quotation marks promise exact words that someone really said. An accurate theme doesn't make an invented quotation true. Labeling it as a paraphrase while presenting it as “one graduate put it” still misleads, and Claude can name a comment that exists without those words being in it."
+    },
+    {
+      "role": "University program administrator",
+      "objective": "5.1",
+      "question": "You are setting up a Project for applicant emails. You have listed what it needs: the program's tone and the rule “never predict an admission decision”; the current fee table and deadlines; and a six-step method for handling visa questions that two other departments also want to use. Which two choices put these items in the right layer?",
+      "correct": [
+        "The fee table and the deadlines go in the Project's files, where they can be replaced when they change",
+        "The six-step visa method goes in a Skill, so that the other departments can use the same version"
+      ],
+      "wrong": [
+        "The fee table and the deadlines go in the instructions, since every applicant email depends on them",
+        "The six-step visa method goes in the instructions, since it tells Claude how to behave in this Project",
+        "The rule on admission decisions goes in a file, so that Claude finds it when an applicant asks about it"
+      ],
+      "explanation": "Reference facts that change belong in knowledge, and a procedure shared across teams belongs in a Skill. The rule on predictions must apply every time, so it belongs in the instructions and shouldn't depend on being retrieved. Putting the visa method in the instructions would lock it inside one Project."
+    },
+    {
+      "role": "Sales director",
+      "objective": "4.4",
+      "question": "In a six-week trial, five salespeople used Claude for first drafts of proposals. Drafting time fell from six hours to about two and a half. Each proposal still needed an hour of checking, and in two cases that check caught prices that were wrong. The win rate did not change, but only 22 proposals were sent. Your vice president wants to tell the company that “AI now writes our proposals and will lift our win rate.” Which message should you suggest?",
+      "correct": [
+        "“Claude cuts drafting time by more than half. People still check every proposal, and it's too early to judge win rates.”"
+      ],
+      "wrong": [
+        "“Claude now writes our proposals in two and a half hours, and we expect win rates to rise as it learns from them.”",
+        "“Claude saves some time on proposals, but it makes pricing errors, so we can't recommend it for customer documents.”",
+        "“Claude cuts drafting time by more than half, and win rates held steady, which proves that quality has not suffered.”"
+      ],
+      "explanation": "This version reports the measured gain, the oversight that remains and what isn't known yet. With only 22 proposals, an unchanged win rate proves neither success nor equal quality. Avoiding Claude altogether ignores that the human check caught the errors, as it was meant to."
+    },
+    {
+      "role": "Sales director",
+      "objective": "3.3",
+      "question": "You have worked on the Hartmann account plan in one chat for five weeks. Early on, you agreed on the target contacts and a price floor. Lately, Claude has suggested discounts below that floor and has brought back a contact whom you had ruled out. The plan needs another month of work, and a colleague will join you next week. What is the best way to continue?",
+      "correct": [
+        "Write a summary of the agreed decisions, check it, save it in a shared Project and continue in new chats there"
+      ],
+      "wrong": [
+        "Restate the price floor and the contacts in the same chat, and give your colleague a copy of the conversation",
+        "Start a new chat for next month's work, and rely on memory to carry the decisions over for both of you",
+        "Raise the effort level in the same chat, so that Claude rereads the early decisions before each answer"
+      ],
+      "explanation": "The chat has become unreliable, and someone else must soon work from the same decisions. A checked summary in a shared Project gives both of you a stable reference. Your memory is personal to you, so it wouldn't help your colleague, and higher effort doesn't repair a cluttered conversation."
+    },
+    {
+      "role": "Sales director",
+      "objective": "4.3",
+      "question": "Your best salesperson gets excellent account plans from Claude. Asked how, she shares a folder of 30 past prompts. The other salespeople copy one and change the name of the account, but their plans are weak. You sit with her and see that she always checks the customer's latest annual report first, gives Claude three facts from it and rejects any plan without a named decision-maker. None of this is in her prompts. What should you do to get consistent plans from everyone?",
+      "correct": [
+        "Turn her whole method into a Skill with the required inputs and checks, and test it with two other salespeople"
+      ],
+      "wrong": [
+        "Choose the best of her 30 prompts, put it in a shared Project and ask everyone on the team to start from that one",
+        "Have her review every plan that the others write, so that her standards are applied across the team",
+        "Give everyone access to the same model and effort level that she uses, then compare the plans again"
+      ],
+      "explanation": "The quality comes from unwritten steps, namely the inputs she gathers and the checks she applies, not from the wording of her prompts. Those steps must become explicit, and they need testing with other people. Having her review everything makes the team depend on one person."
+    },
+    {
+      "role": "Operations manager",
+      "objective": "2.2",
+      "question": "You ask Claude to analyze 18 months of downtime logs by shift. It reports that the night shift has twice as many stoppages as the day shift and concludes that “night operators are less careful.” The counts are correct: you recompute them. You also know that the night shift runs line 3, the oldest line, while the day shift mostly runs the two new lines. The factory director has asked for your conclusions by noon. What should you do with this finding?",
+      "correct": [
+        "Report the counts, drop the claim about carefulness and compare the shifts again on the same line"
+      ],
+      "wrong": [
+        "Report the finding as it stands, since you have confirmed the counts that the conclusion is based on",
+        "Report the counts and the conclusion, with a note that the analysis was prepared with the help of AI",
+        "Leave out the comparison of shifts, since any finding about groups of employees could be seen as biased"
+      ],
+      "explanation": "The numbers are right, but the explanation isn't supported. The age of the line could account for the whole difference, and blaming people would be unfair. Verifying a figure doesn't verify the conclusion drawn from it. Comparing like with like is better than hiding useful data."
+    }
+  ]
+}

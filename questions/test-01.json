@@ -1,0 +1,222 @@
+{
+  "roles": [
+    {
+      "title": "HR business partner",
+      "context": "You work at a logistics company with 900 employees. You run a Claude Project called Policy Answers, which five HR colleagues use to draft replies to employee questions. It has Project instructions, uploaded policy files and a shared Skill that formats replies. Company rule: an HR lead must check any reply about pay, leave or termination before it is sent."
+    },
+    {
+      "title": "Management consultant",
+      "context": "You serve three retail clients, two of which compete directly. You use Claude for research, analysis and slide drafts. Each contract says that a client's information may not be used in work for anyone else. Your firm allows client data in its approved Claude workspace, and a named reviewer must sign off on anything a client will see."
+    },
+    {
+      "title": "Construction project manager",
+      "context": "You run a hospital extension with eleven contractors. Each week you produce a status report from a schedule in Google Drive and from emails sent by site leads. Finance releases contractor payments based on the milestones that your report marks as met. You use a Claude Project for the report."
+    },
+    {
+      "title": "Content marketing manager",
+      "context": "Your software company publishes two blog posts a week and regular launch emails. Your team drafts with Claude. Legal has warned that unsupported public claims are the company's biggest content risk. A designer turns key figures from each post into graphics."
+    },
+    {
+      "title": "Financial analyst",
+      "context": "You prepare monthly cost reports for a hospital group from exported ledger files. The figures go to the board, and auditors may ask how any of them was produced. Code execution is turned on in your Claude workspace, and a Skill produces the board's Excel format."
+    }
+  ],
+  "questions": [
+    {
+      "role": "HR business partner",
+      "objective": "5.4",
+      "question": "Until last month, the Project's answers were reliable. On the 1st, you uploaded the new parental leave policy. The same day, a colleague updated the formatting Skill so that every reply ends with a contact name. Since then, some replies on parental leave give the old 12-week entitlement, and others give the new 16 weeks. Replies on all other topics are correct, and the contact name appears as intended. The instructions say “answer only from the uploaded policies” and have not been edited. A colleague wants to roll back the Skill because it changed on the day the trouble began. What should you do?",
+      "correct": [
+        "Find and remove any older leave policy that is still in the Project's files, then retest with leave questions"
+      ],
+      "wrong": [
+        "Roll the Skill back to its earlier version, then retest, since it was changed on the same day that the errors started",
+        "Add a line to the instructions stating that parental leave is now 16 weeks, then retest with leave questions",
+        "Upload the new leave policy again under a clearer file name, so that Claude is more likely to retrieve it"
+      ],
+      "explanation": "Only one topic is affected, and its answers alternate between an old and a new fact. That points to two versions in the knowledge. The Skill changed on the same day but controls format, and the format works. Hard-coding 16 weeks in the instructions hides the conflict and leaves the old file in place."
+    },
+    {
+      "role": "HR business partner",
+      "objective": "5.3",
+      "question": "Replies from the Project vary. Some are formal and some are chatty. Some quote the policy section and others don't. Each colleague types reminders such as “keep it formal” or “quote the section” when they remember to. Someone has also pasted the details of one employee's case from March into the Project instructions, where they still are. You have an hour to improve the setup before the busy benefits season. You want uniform replies, while colleagues stay free to describe each new case. Which change is best?",
+      "correct": [
+        "Put the tone and the section rule in the instructions, delete the March case, and leave each case's facts to the prompt"
+      ],
+      "wrong": [
+        "Put the tone and the section rule in the instructions, and keep the March case there as an example of a good reply",
+        "Write one detailed prompt with the tone, the rule and sample facts, and ask colleagues to paste and adapt it each time",
+        "Put the tone, the rule and the most common case facts in the instructions, so that colleagues hardly need to prompt"
+      ],
+      "explanation": "Standing behavior belongs in the instructions, and case facts belong in the prompt. Leaving one person's case there can color every later reply and exposes it to everyone. A prompt to paste still depends on people remembering, which is the cause of the variation."
+    },
+    {
+      "role": "HR business partner",
+      "objective": "2.3",
+      "question": "An employee who is resigning asks how unused vacation will be paid. Claude drafts a reply that quotes the right section and states the payout rule. A colleague compares it with the policy line by line and finds no error. The employee has now written twice, and the HR lead is in meetings until the afternoon. The colleague argues that the check has effectively been done, because the text matches the policy exactly, and that the company rule was meant for doubtful cases. What should happen next?",
+      "correct": [
+        "Tell the employee that an answer will come today, and send the reply after the HR lead has checked it"
+      ],
+      "wrong": [
+        "Send the reply now, and ask the HR lead to look at it this afternoon so that any error can be corrected",
+        "Send the reply now, because a line-by-line comparison is a more careful check than the HR lead would do",
+        "Ask Claude to compare the reply with the policy once more, and send it if the two checks agree"
+      ],
+      "explanation": "The reply concerns both pay and termination, so the rule applies, however good the draft is. The check is about accountability as well as accuracy. A holding message solves the real problem, which is the waiting. Reviewing after sending is not a check before sending."
+    },
+    {
+      "role": "Management consultant",
+      "objective": "5.1",
+      "question": "You keep all three clients in one Project, because your slide method is the same for each. The instructions describe that method, and each file name starts with the client's name. Yesterday a draft for one client contained a margin figure from a competitor's internal report. You still want the same slide method everywhere. It changes every few weeks, and you don't want to maintain several copies of it. Which setup meets all of these needs?",
+      "correct": [
+        "One Project for each client's files and memory, with the slide method in a Skill that is used in all three"
+      ],
+      "wrong": [
+        "One Project for each client's files and memory, with the slide method written into each one's instructions",
+        "One Project for all the clients, with the slide method in a Skill and an instruction never to mix client files",
+        "One Project for each competing client, with the third client's files kept in either one of those two Projects"
+      ],
+      "explanation": "Separate Projects isolate what must not mix, and one Skill holds what must stay the same. Copying the method into three sets of instructions isolates the clients but fails the maintenance requirement. An instruction not to mix files leaves both competitors' data in one workspace."
+    },
+    {
+      "role": "Management consultant",
+      "objective": "2.2",
+      "question": "Claude's research produces a market overview with 14 cited claims for a client's CFO, who will see it on Friday. A junior colleague opens all 14 links and confirms that each page loads and covers the right topic. You then read two of the sources in full. One says that online grocery “could reach 20% of sales by 2030 in the most optimistic scenario,” but the overview says it “will reach 20% of sales by 2030.” The other source matches its claim. Your colleague suggests fixing that one sentence and sending the overview. What should you do?",
+      "correct": [
+        "Correct the sentence, then compare the other 12 claims with what their sources actually say before Friday"
+      ],
+      "wrong": [
+        "Correct the sentence and send the overview, since 13 of the 14 citations have now passed a check",
+        "Correct the sentence, then ask Claude to confirm that all of the other claims reflect their sources faithfully",
+        "Remove every forecast from the overview, since forward-looking claims are the ones that get distorted"
+      ],
+      "explanation": "The first check proved that the pages exist, not that they support the claims. One failure in the two claims that were really checked is a reason to check the rest. Claude's own confirmation isn't independent, and removing all forecasts discards sound content without verifying what remains."
+    },
+    {
+      "role": "Management consultant",
+      "objective": "3.1",
+      "question": "A client asks which 40 of its 310 stores to remodel. You have its spreadsheet of sales, costs and floor area. You also need public data on local population growth, with sources that the client can check. The result will be used in a workshop, where the client's team wants to change the weight of each factor and see the ranking update at once. You have one day to prepare. Which combination of capabilities fits best?",
+      "correct": [
+        "Research for the population data, code execution for the ranking and an interactive Artifact for the workshop"
+      ],
+      "wrong": [
+        "Research for both the population data and the ranking, delivered as a written report that cites its sources",
+        "Code execution for the population data, the ranking and the weights, delivered as a finished spreadsheet",
+        "A Project that holds the spreadsheet, with Claude ranking the stores again in chat as people call out weights"
+      ],
+      "explanation": "Each need has its own match: cited public data, exact calculation and live adjustment. Research isn't the tool for calculating a ranking, and code can't supply public sources by itself. Re-ranking in chat is slow, and the results may not be computed the same way each time."
+    },
+    {
+      "role": "Construction project manager",
+      "objective": "5.2",
+      "question": "Your Project contains an uploaded copy of the schedule, which the planner edits in Google Drive most days. It also has the signed contract from January, which must stay as signed, and 30 old weekly reports that you added so that Claude would learn the format. Last week's report gave a milestone date that the planner had already changed. This week's report repeated a risk that was closed in May. Which change addresses both problems?",
+      "correct": [
+        "Read the schedule through the Drive connector, keep the contract upload and replace the old reports with a blank template"
+      ],
+      "wrong": [
+        "Read the schedule and the contract through the Drive connector, and keep the old reports as examples of the format",
+        "Upload a new copy of the schedule every Monday, keep the contract upload and keep only the ten most recent reports",
+        "Read the schedule through the Drive connector, keep the contract upload and tell Claude to leave out any risks that are closed"
+      ],
+      "explanation": "There are two causes: a static copy of a document that changes, and old reports full of outdated facts. The best option fixes both and keeps the contract fixed. Telling Claude to leave out closed risks doesn't help when the old reports still describe them as open."
+    },
+    {
+      "role": "Construction project manager",
+      "objective": "4.2",
+      "question": "Producing the weekly report takes two days. The steps are: (1) collect updates from emails, (2) calculate percent complete from the schedule, (3) judge whether each contractor's milestone has been met, (4) write the summary and (5) send the report to finance. Money that has been paid out is hard to recover. A colleague proposes that Claude should do all five steps while you review a sample of reports each quarter. Which allocation is best?",
+      "correct": [
+        "Claude does 1, 2 and 4 with your review; you decide 3, and you approve the report before step 5"
+      ],
+      "wrong": [
+        "Claude does 1, 2, 3 and 4; you read the finished summary for clarity before it is sent in step 5",
+        "Claude does 1 and 4; you do 2 and 3 by hand, as both affect payments; step 5 runs automatically",
+        "Claude does all five steps; you review every report in the week after it has been sent to finance"
+      ],
+      "explanation": "Collecting, calculating and drafting can be checked and redone. Judging a milestone releases money that is hard to get back, so a person must decide it, and approval has to come before sending. Reading only for clarity would miss a wrong judgment."
+    },
+    {
+      "role": "Construction project manager",
+      "objective": "2.1",
+      "question": "The steering committee asked for one page that answers a single question: should it approve an extra $180,000 for night shifts? Claude's draft is one page long, well written and accurate against the schedule and the emails. It describes the delay, its causes, the work done so far and the night-shift plan, which would recover nine days. It doesn't say what happens if the committee refuses, and it makes no recommendation. You have time for one more round. How should you classify the draft?",
+      "correct": [
+        "Needs revision: add the cost of refusing and a recommendation, and cut background so that it stays on one page"
+      ],
+      "wrong": [
+        "Ready to use: it is accurate and fits on one page, and the decision itself belongs to the committee",
+        "Needs revision: add more detail on the causes of the delay, so that the committee can see who is responsible",
+        "Needs human correction: a paper that involves money should be written by a person and not by Claude"
+      ],
+      "explanation": "The draft is accurate but doesn't serve its purpose. Nobody can weigh $180,000 without knowing the cost of saying no. Leaving the decision to the committee doesn't mean leaving out what it needs to decide. More history would make the page longer, not more useful."
+    },
+    {
+      "role": "Content marketing manager",
+      "objective": "2.2",
+      "question": "Claude drafts a post from a survey report that you uploaded. It says that 412 customers responded and that 63% “save at least five hours a week.” Further down, it says that “nearly three in four customers” save five hours. You find the 63% in the report. You can't find “three in four” for time saved, but the report does say that 74% would recommend the product. The post goes live tomorrow, and the designer has already made a graphic that says “3 in 4 save 5 hours.” What is the best conclusion?",
+      "correct": [
+        "Two findings have been merged: use 63% for time saved, correct the graphic and recheck the other figures"
+      ],
+      "wrong": [
+        "The figures are close enough for a blog post: keep the graphic, and use the exact 63% only in the text",
+        "The 63% is the mistake: the 74% in the report supports “three in four,” so change the text to match it",
+        "The survey is unreliable: remove all the figures, and describe the time savings in general terms instead"
+      ],
+      "explanation": "The contradiction inside the draft is the warning sign, and the report explains it: the recommendation figure was attached to the time-saving claim. Sunk design work is no reason to publish a false claim. The survey itself isn't at fault."
+    },
+    {
+      "role": "Content marketing manager",
+      "objective": "1.3",
+      "question": "You ask Claude for a launch email. Your prompt gives the product facts, the audience, the tone, a 150-word limit and three past emails as samples. The draft sounds right but opens with a discount, although this launch has none. You reply “no discount.” The next draft drops the discount but offers a free trial, which doesn't exist either. You then notice that all three samples open with an offer. You have ten more launch emails to write this month. What is the best change?",
+      "correct": [
+        "Say that the samples show tone only, state that there is no offer, and say what should open the email instead"
+      ],
+      "wrong": [
+        "Keep correcting in the same chat until the invented offers stop, then reuse that chat for the other ten emails",
+        "Remove the samples from the prompt, because examples lead Claude to copy details that do not apply",
+        "Add a rule that Claude must never invent anything, and leave the samples and the rest of the prompt unchanged"
+      ],
+      "explanation": "The samples teach a pattern, opening with an offer, that conflicts with this task. Explaining their purpose and giving Claude something else to open with removes the cause. Dropping the samples would lose the tone that already works, and “never invent” doesn't address the pattern."
+    },
+    {
+      "role": "Content marketing manager",
+      "objective": "6.3",
+      "question": "Policy says that a person must review AI-assisted public content before publication. An audit of 50 posts finds that all 50 were reviewed, yet 9 contained claims with no reliable source. The reviewers say that they read for tone and spelling, because nothing tells them what a review should cover. All of them completed the AI training in spring, which simply repeats the wording of the policy. What is the best corrective action?",
+      "correct": [
+        "Define in the policy what a review must check, including sources, then train the reviewers on the new standard"
+      ],
+      "wrong": [
+        "Repeat the spring training for all the reviewers, since the audit shows that they did not apply the policy properly",
+        "Add a second reviewer for every post, so that two people have read it before it is published",
+        "Have Claude check each post for unsupported claims, and leave the human review as it is"
+      ],
+      "explanation": "The reviewers did what the policy asked. The policy never said what a review is, so this is a policy gap first and a training need second. Repeating training that repeats the same vague wording changes nothing, and a second reviewer would also read for tone and spelling."
+    },
+    {
+      "role": "Financial analyst",
+      "objective": "2.4",
+      "question": "The board wants overtime cost by department for the last 12 months, the change from the year before and a short explanation. You give Claude two exported ledger files. It answers in the chat with a clear table and a paragraph. The figures look plausible, and the two totals that you check are right. Nothing shows that any code was run, and you will have to repeat this task every month. A colleague suggests pasting the table into Excel to save time. What is the best next step?",
+      "correct": [
+        "Have Claude compute the figures with code, deliver them through the Skill and reconcile the totals with the ledger"
+      ],
+      "wrong": [
+        "Paste the table into the board's Excel format, since the two totals that you checked match the ledger exactly",
+        "Ask Claude to recheck its table in the chat, then have the Skill produce the file once Claude confirms it",
+        "Have Claude turn the table into an interactive Artifact, so that the board can explore each department"
+      ],
+      "explanation": "Board figures that auditors may question must be exact and reproducible, which calls for code and a fixed output format. Two correct totals don't vouch for dozens of other figures. The Skill alone would only put unverified numbers into a professional-looking file."
+    },
+    {
+      "role": "Financial analyst",
+      "objective": "6.2",
+      "question": "To find out what drives overtime, you want Claude to analyze 2,300 rows with employee name, ID, department, shift, overtime hours and a free-text reason. Policy allows staff data in the approved workspace only after identifying details have been removed, and it bans health information. Some of the reasons read like this: “covering for Maria, surgery.” A colleague offers to delete the name and ID columns so that you can start this afternoon. What should you do?",
+      "correct": [
+        "Delete the names and IDs, clear names and health details from the reasons, then upload the file"
+      ],
+      "wrong": [
+        "Delete the names and IDs, then upload the file, since the other columns describe shifts and not people",
+        "Upload the full file to a private Project, and have Claude remove the identifying details before its analysis",
+        "Delete the names, the IDs and the reasons, then upload the file and analyze the hours by department only"
+      ],
+      "explanation": "Identifying and banned details can sit inside free text, so deleting two columns isn't enough. Cleaning after the upload is too late. Deleting every reason would be compliant, but it removes the information that the analysis needs in order to explain the causes."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "roles": [
+    {
+      "title": "Hotel group revenue manager",
+      "context": "You set prices for 22 hotels. You use Claude with code execution to study bookings and to prepare a weekly pricing paper. Hotel managers act on your paper the same day. Guest records are confidential, and only totals without names may be used with Claude."
+    },
+    {
+      "title": "Patient services coordinator",
+      "context": "You organize appointments and information for a group of eye clinics. You use Claude for letters, guides and staff schedules. A Project holds approved patient information. Health records may not be used with Claude. Doctors approve medical content."
+    },
+    {
+      "title": "Sustainability manager",
+      "context": "You prepare the yearly environmental report of a packaging company. You use Claude for data analysis, research on regulations and drafting. The report is checked by an external auditor. Investors and activists read it closely and publish any mistake they find."
+    },
+    {
+      "title": "Franchise support manager",
+      "context": "You support 140 independent bakery owners. You use Claude to write manuals, answer questions and compare shop results. Owners have very different levels of experience with computers. A shared Project gives all 12 support staff the same information."
+    },
+    {
+      "title": "Grants officer at a research institute",
+      "context": "You help scientists to apply for funding. You use Claude to check rules, improve texts and plan deadlines. Research ideas are confidential until they are published. Funders have different rules on the use of AI in applications."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Hotel group revenue manager",
+      "objective": "2.1",
+      "question": "Each Monday, hotel managers need to know which prices to change. Claude's paper this week has correct occupancy figures, a good summary of local events and a recommendation to raise prices by 8% at the harbor hotel on the weekend of the marathon. You notice that the paper uses bookings up to Thursday. On Friday, a tour group canceled 90 of the hotel's 200 rooms for that weekend. Managers will act on the paper within hours. How should you classify it?",
+      "correct": [
+        "Needs revision: update the bookings, and review the harbor hotel's recommendation before the paper goes out"
+      ],
+      "wrong": [
+        "Ready to use: the figures are correct for the period covered, and the date of the data is stated in the paper",
+        "Ready to use with a note: tell the harbor hotel's manager about the cancellation in the covering email",
+        "Needs revision: remove all price recommendations, since bookings can change at any time after the paper is sent"
+      ],
+      "explanation": "Correct figures for the wrong moment make the recommendation wrong, and people will act on it the same day. A note beside a recommendation to raise prices contradicts the paper without fixing it. Removing all the recommendations would defeat its purpose because of one known, correctable gap."
+    },
+    {
+      "role": "Hotel group revenue manager",
+      "objective": "4.3",
+      "question": "You spend Sunday evening on the pricing paper. You export totals from the booking system, paste them into a chat, ask for an analysis and correct the layout. Some weeks the analysis includes events, and some weeks it doesn't. Twice, the growth rates were wrong. Next month a colleague will take turns with you. You want the same quality whoever prepares the paper. Which two steps help the most?",
+      "correct": [
+        "Calculate occupancy and growth with code from the export, using fixed definitions of each measure",
+        "Put the procedure, the layout and the final checks in a Skill, and have your colleague do a trial run"
+      ],
+      "wrong": [
+        "Choose the best of the past papers, and ask Claude every Sunday to produce one that is just as good",
+        "Have your colleague watch you on two Sunday evenings, so that she learns how you word your prompts",
+        "Use the most capable model at the highest effort, so that events and growth rates are not missed"
+      ],
+      "explanation": "The variation has two sources: figures that aren't computed in a fixed way, and a procedure that lives in your head. Code and a tested Skill deal with both. A good example doesn't say how it was made, and watching someone passes on habits without making the steps explicit."
+    },
+    {
+      "role": "Hotel group revenue manager",
+      "objective": "3.1",
+      "question": "The managing director asks why the mountain hotels lose guests in spring. You have booking totals for five years. You also need public information on snowfall and on new competitors, with sources. She wants to see the answer in a meeting and to ask “what if” questions about prices. A colleague suggests opening a chat in the meeting and asking Claude everything live. What should you prepare?",
+      "correct": [
+        "Booking analysis with code, research on snow and competitors with sources, and an interactive Artifact for prices"
+      ],
+      "wrong": [
+        "A chat with the booking totals uploaded, so that Claude can answer each question live as soon as the director asks it",
+        "A research report that covers the bookings, the snowfall, the competitors and the effect of different prices",
+        "A Project with the booking totals and the research, which the director can open and explore after the meeting"
+      ],
+      "explanation": "Prepare each part with the capability that suits it, and check it before the meeting. Live answers to everything would arrive unverified, in front of the person who decides. A static report can't respond to “what if.” A Project is a workspace for continuing work, not an answer for a meeting."
+    },
+    {
+      "role": "Patient services coordinator",
+      "objective": "5.4",
+      "question": "Since Tuesday, staff have complained that answers from the Project are “worse.” You ask for examples and receive five. In three, Claude says that cataract patients must fast for 12 hours; the approved guide says 6. In two, the answers are correct but use long paragraphs instead of the usual short steps. You find that a doctor's draft guide with “12 hours” was uploaded on Tuesday by mistake. The two long answers came from a new employee, who had asked for “a detailed explanation.” What should you do?",
+      "correct": [
+        "Remove the draft, retest the cataract question, tell staff who used the wrong answers, and show the new employee how to prompt"
+      ],
+      "wrong": [
+        "Remove the draft, retest the cataract question and rewrite the instructions so that answers are always given in short steps",
+        "Restore the Project to its state on Monday, since all five complaints began after the upload on Tuesday",
+        "Remove the draft and add “patients must fast for 6 hours” to the instructions, so that this error can't return"
+      ],
+      "explanation": "“Worse” covers two different things. One is a dangerous error from a wrong file, which needs removal, a test and a warning to anyone who acted on it. The other is Claude doing what a prompt asked. Changing the instructions because of one detailed request would fix something that isn't broken."
+    },
+    {
+      "role": "Patient services coordinator",
+      "objective": "2.4",
+      "question": "Doctors have approved a three-page text on what to expect after eye surgery. Patients receive it when they can't see well, are often over 70 and usually have a relative with them. The clinics also want something that the phone staff can use when patients call in the evening with worries. Claude can produce any format. Which plan fits the users best?",
+      "correct": [
+        "A large-print page with the main steps and warning signs, and a question-and-answer sheet for staff, both approved"
+      ],
+      "wrong": [
+        "The three pages in large print for patients and for phone staff, so that everyone is working from the same approved text",
+        "An interactive Artifact for patients that shows the next step each day, and the three pages for phone staff",
+        "A large-print page and a question sheet for staff, used at once, since both are based on the approved text"
+      ],
+      "explanation": "The same content needs two forms, because the situations differ: reading with poor eyesight and answering a worried caller quickly. Shortened medical content is new content, so doctors need to approve it. An interactive page is hard to use for people who can't see well after surgery."
+    },
+    {
+      "role": "Patient services coordinator",
+      "objective": "6.2",
+      "question": "You want to reduce missed appointments. The booking system can export patient name, birth date, diagnosis, clinic, weekday, time and whether the patient came. A colleague proposes deleting the names and uploading the rest, since “the diagnosis might explain a lot.” Policy says that health records may not be used with Claude. Appointment statistics without any link to a person are allowed. What should you upload?",
+      "correct": [
+        "Only clinic, weekday, time and attendance, with nothing about a diagnosis or a birth date"
+      ],
+      "wrong": [
+        "Everything except the names, since a diagnosis without a name can't be linked to a patient",
+        "Clinic, weekday, time, attendance and diagnosis, since the birth date is the identifying detail",
+        "Everything, in a Project that only you can open, since the purpose is to improve patient care"
+      ],
+      "explanation": "A diagnosis is health data, whoever it can or can't be linked to, and the policy bans it. A birth date combined with a clinic and a time can identify someone. The four remaining fields answer the practical question of when and where patients miss appointments. A good purpose doesn't change the class of the data."
+    },
+    {
+      "role": "Sustainability manager",
+      "objective": "2.2",
+      "question": "Claude drafts a section on recycling. It says: “Our recycling rate rose from 61% to 68%, well above the industry average of 54% (European Packaging Council, 2025).” Your data confirms 61% and 68%. You search for the Council's report and find that the organization exists. Its latest report is from 2024, and it covers glass only. Your company makes cardboard. The section has already been approved by your director, who likes the comparison. What should you do?",
+      "correct": [
+        "Remove the comparison unless you find a source for cardboard, and tell the director why the text has changed"
+      ],
+      "wrong": [
+        "Change the year to 2024 and keep the comparison, since the organization and its report have both been confirmed",
+        "Keep the comparison, but add “for packaging in general,” since the report covers one kind of packaging",
+        "Keep the section as it is, since your own figures are confirmed and the director has approved the text"
+      ],
+      "explanation": "A real organization with the wrong year and the wrong material doesn't support the claim. Correcting the year would give a false claim a better-looking source. The director approved the text without knowing this, so the approval doesn't settle it. Critical readers would find the error quickly."
+    },
+    {
+      "role": "Sustainability manager",
+      "objective": "4.1",
+      "question": "You have eight weeks for the report. Last year, the team drafted the chapters first and looked for the data afterward. The auditor rejected eleven statements because nobody could show where they came from. This year you want to use Claude from start to finish. Which order of work is the best?",
+      "correct": [
+        "List what the standard requires, gather data with its sources, calculate with code, draft from that, then check each claim"
+      ],
+      "wrong": [
+        "Draft all of the chapters with Claude early, so that there are seven weeks left to find the data that supports each statement",
+        "Research how other companies write their reports, draft in the same way, then add your own data where it fits",
+        "Gather all the available data, have Claude draft the chapters, then list the requirements to see what is missing"
+      ],
+      "explanation": "The rejected statements show what happens when text comes before evidence. Requirements tell you which data to gather, sources and code make it traceable, and only then is there something to draft from. Leaving the requirements until the end risks chapters that miss what the standard demands."
+    },
+    {
+      "role": "Sustainability manager",
+      "objective": "1.1",
+      "question": "You need a summary of the new packaging regulation for your factory managers. Your prompt is: “Summarize the attached regulation for managers in one page. Be accurate and clear.” The summary is accurate and clear. It covers the history, the legal basis, definitions and penalties. The managers reply, “So what do we have to change, and by when?” The regulation has 80 pages, and only some of it concerns cardboard. What should the prompt have said?",
+      "correct": [
+        "That the readers run cardboard factories and need to know what to change, by what date and who is affected"
+      ],
+      "wrong": [
+        "That Claude should act as an environmental lawyer who explains regulations to people without legal training",
+        "That the summary should be half a page, so that Claude would have to leave out the history and the legal basis",
+        "That the summary should cover each chapter of the regulation in one sentence, in the order of the original"
+      ],
+      "explanation": "“Managers” and “clear” don't say what the readers need to do with the text. Their situation and their question decide what matters in 80 pages. A shorter limit forces cuts but doesn't say which ones. A lawyer's role would probably produce a better explanation of the same wrong content."
+    },
+    {
+      "role": "Franchise support manager",
+      "objective": "5.1",
+      "question": "Your support staff answer three kinds of questions from bakery owners: recipes and equipment, marketing, and contract matters. One Project holds all the files. The contract files include individual agreements with owners, which only four of the 12 staff members should see. The answers on recipes are excellent. The reply format, with a greeting, an answer, the next step and a contact, is the same for all three kinds. What is the best setup?",
+      "correct": [
+        "A separate Project for contracts, shared with the four; the other topics stay together, and a Skill holds the format"
+      ],
+      "wrong": [
+        "Three Projects, one for each kind of question, all shared with the 12 staff members, each with its own reply format",
+        "One Project for everything, with an instruction that contract questions may be answered only for the four",
+        "A separate Project for contracts, shared with the four; the format is copied into the instructions of both Projects"
+      ],
+      "explanation": "Access decides where the line goes: confidential agreements need their own Project with limited sharing. The rest works well, so there is no reason to split it. An instruction can't control who opens a file. A copied format would have to be maintained twice, and a Skill avoids that."
+    },
+    {
+      "role": "Franchise support manager",
+      "objective": "4.4",
+      "question": "At the owners' meeting, you present a Claude-based assistant that drafts answers for your support staff. One owner asks, “Can it tell me whether my lease is a good deal?” Another says, “My nephew says that it knows everything.” A third has had a bad experience with a chatbot. You have tested the assistant on recipes and equipment, where staff accepted nine drafts out of ten. You haven't tested it on leases. What should you say?",
+      "correct": [
+        "“It helps our staff answer recipe and equipment questions faster, and they check each answer. Leases need an expert.”"
+      ],
+      "wrong": [
+        "“It is right nine times out of ten, so you can ask it about leases too, if you check all the important points yourself.”",
+        "“It still makes mistakes, like every chatbot, so please continue to call us and don't expect much to change.”",
+        "“It knows a great deal, but the answers depend on the question, so we will teach you how to ask about leases.”"
+      ],
+      "explanation": "State what was tested, what people still do and where it stops. A result for recipes says nothing about leases, where a mistake is costly and expert judgment is needed. Playing the tool down because of one bad experience ignores a good test result and helps no one."
+    },
+    {
+      "role": "Franchise support manager",
+      "objective": "3.3",
+      "question": "A support colleague has used a single chat for all of one owner's questions since spring. The chat now confuses the owner's old oven with the new one, and repeats advice on a problem that was solved in July. The owner is about to open a second shop, and the two of them will work closely for months. The colleague asks whether to “tell Claude to forget the old oven” and carry on. What do you recommend?",
+      "correct": [
+        "Start again in a Project with a short, checked summary of both shops, and leave the outdated details out"
+      ],
+      "wrong": [
+        "Tell Claude in the same chat to forget the old oven, then continue, so that no earlier information is lost",
+        "Start a new chat without a summary, since Claude will ask for whatever it needs to know about the shops",
+        "Copy the whole chat into a Project as a file, so that Claude can search all of the earlier questions there"
+      ],
+      "explanation": "The chat is full of facts that are no longer true, and the work will go on for months. A clean, checked summary in a Project keeps what is valid and drops the rest. Copying everything moves the confusion into the knowledge, where it can be retrieved again. “Forget” leaves the old text in the conversation."
+    },
+    {
+      "role": "Grants officer at a research institute",
+      "objective": "6.3",
+      "question": "Three funders have different rules. Funder A bans AI-written text in applications. Funder B allows it if it is disclosed. Funder C says nothing. A scientist used Claude to improve the English of an application to A and says, “That's only language, not content.” Another used it for a summary for B and didn't disclose it, because your institute's policy doesn't require disclosure. Both applications are due tomorrow. What should you advise?",
+      "correct": [
+        "Ask A whether language editing is allowed before submitting, and add the disclosure that B requires"
+      ],
+      "wrong": [
+        "Submit both as they are, since the ideas are the scientists' own and your institute's policy has been followed",
+        "Add a disclosure to both applications, since transparency about AI use satisfies any funder's rules",
+        "Ask both scientists to write their texts again without Claude, since this is the only safe solution by tomorrow"
+      ],
+      "explanation": "Each funder's rule applies to its own application, whatever your institute's policy says. B's rule is clear and easy to meet. A's rule might or might not cover language editing, and only A can say. Disclosing something that A bans doesn't make it allowed. Rewriting for B would solve a problem that doesn't exist."
+    },
+    {
+      "role": "Grants officer at a research institute",
+      "objective": "1.2",
+      "question": "A scientist needs a 12-page application in four weeks. It needs a summary, a research plan, a budget and a plan for sharing results. The parts depend on each other: the budget must match the research plan, and the summary must match everything. She intends to ask Claude for the summary first, “because it's the shortest.” Which sequence would you recommend?",
+      "correct": [
+        "Check the rules, settle the research plan, build the budget and the sharing plan on it, and write the summary last"
+      ],
+      "wrong": [
+        "Start with the summary as she suggests, since it forces her to be clear, then write the other parts to match it",
+        "Write all four parts at the same time in separate chats, then ask Claude to remove any contradictions at the end",
+        "Start with the budget, since the amount of money decides what research is possible, then write the other parts"
+      ],
+      "explanation": "Follow the dependencies. The rules shape everything, the plan drives the budget, and a summary can only summarize what exists. A summary written first becomes a set of promises that the other parts must bend to fit. Fixing contradictions at the end is harder than avoiding them with checks on the way."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "roles": [
+    {
+      "title": "Executive assistant",
+      "context": "You support the CEO and the finance chief of a media company. You use Claude for briefing notes, travel plans and meeting summaries, with Calendar, Gmail and Drive connected. The two executives have different preferences, and some of their work must not be visible to each other. Board papers are confidential."
+    },
+    {
+      "title": "Insurance claims manager",
+      "context": "You manage 30 claims handlers. They use a shared Claude Project to summarize claim files and draft letters. It holds the claims manual, sample letters and a Skill that calculates settlement ranges with code. Handlers decide claims. Letters that deny a claim need a senior handler's approval."
+    },
+    {
+      "title": "Product manager",
+      "context": "You lead a budgeting app with 200,000 users. You use Claude to study user feedback, write product briefs and plan releases. Your company publishes its privacy promise: user messages are never shared outside the company in a form that could identify someone."
+    },
+    {
+      "title": "Public policy officer",
+      "context": "You work for a regional transport authority. You prepare briefings for elected officials and answers to public consultations. Your work is often quoted in the press. The authority's AI policy requires staff to disclose AI assistance in published reports."
+    },
+    {
+      "title": "Restaurant operations lead",
+      "context": "You oversee 45 restaurants. You use Claude to write kitchen procedures, study food-waste data and prepare a weekly briefing for managers. A Project holds recipes and allergen sheets. An allergen mistake could cause serious harm, and the food-safety officer approves all allergen information."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Insurance claims manager",
+      "objective": "5.4",
+      "question": "On Thursday, handlers notice that settlement ranges for water damage are about 15% too low. Ranges for fire and theft are right. The letters still look right, and they quote the manual correctly. Your change log shows three events: the sample letters were replaced on Monday, the Skill received a new table of repair costs on Wednesday, and two new handlers joined on Thursday. A team leader wants everybody to stop using the Project and go back to calculating by hand until it can be rebuilt. What is the best first response?",
+      "correct": [
+        "Pause water-damage ranges, compare the new cost table with its source, correct it and rerun known cases"
+      ],
+      "wrong": [
+        "Stop using the whole Project, as the team leader suggests, until each part of it has been rebuilt and tested",
+        "Restore the old sample letters, since they changed first and may have altered how claims are interpreted",
+        "Keep using the Project, and tell handlers to add 15% to water-damage ranges until the cause has been found"
+      ],
+      "explanation": "The symptom is numerical and limited to one type of damage, and the repair-cost table changed the day before. That points to the Skill. Contain the affected part, fix it and prove the fix on known cases. Adding 15% assumes that the error is uniform, and stopping everything is out of proportion."
+    },
+    {
+      "role": "Insurance claims manager",
+      "objective": "5.2",
+      "question": "The claims manual is reissued each quarter, and the old version must stay available, because a claim is judged by the manual in force on the date of the loss. Your Project holds only the latest edition, so a claim from last spring was summarized under the wrong rules. A colleague suggests connecting the live manual in Drive so that Claude always has the current text. What is the best way to organize this knowledge?",
+      "correct": [
+        "Keep each edition as a file named with its valid dates, and have Claude match the edition to the date of loss"
+      ],
+      "wrong": [
+        "Connect the live manual in Drive, so that every claim is summarized under the most recent version of the rules",
+        "Keep every edition in the Project under its original file name, and let Claude find the rules that fit the claim",
+        "Keep only the latest edition, and ask handlers to paste the older rules into the chat whenever they need them"
+      ],
+      "explanation": "Here the right version depends on the claim, so “always current” is the wrong goal. Clear file names with dates, plus a standing rule on which edition to use, make the choice reliable. Several editions without clear names or a rule invite mixing. Pasting depends on each handler noticing the problem."
+    },
+    {
+      "role": "Insurance claims manager",
+      "objective": "5.3",
+      "question": "You want Claude's claim summaries to be uniform. Today, when a file has no date of loss or no policy number, Claude sometimes leaves the field out, sometimes writes “unknown” and once filled in a date taken from an unrelated email. Handlers write very different prompts, from one line to a full page. Which addition to the Project instructions would do the most to make the summaries consistent and safe?",
+      "correct": [
+        "List the required fields, and tell Claude to mark any missing one as “not in file” and ask the handler for it"
+      ],
+      "wrong": [
+        "Tell Claude to be accurate and complete in each summary, and to take great care with dates and policy numbers",
+        "List the required fields, and tell Claude to fill each one with the most likely value found in the claim file",
+        "Include a full sample summary of a finished claim, so that Claude can see what a complete summary looks like"
+      ],
+      "explanation": "Good standing instructions anticipate the awkward case and say what to do in it. “Accurate and complete” doesn't tell Claude how to handle a gap. Filling in the most likely value is how the wrong date got in. A perfect sample never shows what to do when something is missing."
+    },
+    {
+      "role": "Executive assistant",
+      "objective": "5.1",
+      "question": "You do all your work for both executives in general chats. Last week, a briefing for the finance chief mentioned an acquisition idea that the CEO had asked you to keep private. You also keep retyping each person's preferences: the CEO wants one page with no tables, and the finance chief wants figures first. Both use the same company template for briefings. What is the best setup?",
+      "correct": [
+        "A Project for each executive with its own files, memory and preferences, and the template in a Skill used by both"
+      ],
+      "wrong": [
+        "One Project for both executives, with both sets of preferences and a rule that private topics are not to be mixed",
+        "A Project for each executive with its own preferences, while you continue to discuss private topics in general chats",
+        "Incognito chats for all of the work, so that nothing about one executive can appear in a briefing for the other"
+      ],
+      "explanation": "Separate Projects isolate confidential context and store each person's preferences, while a Skill holds what they share. Keeping private topics in general chats repeats the setup that caused the leak. Incognito chats would stop the mixing but would also lose every preference and all continuity."
+    },
+    {
+      "role": "Executive assistant",
+      "objective": "3.3",
+      "question": "Claude's memory says that the CEO prefers morning flights and that your company's head office is in Boston. The office moved to Denver in June. You have corrected Claude in three separate chats, but Boston keeps appearing in new travel plans. Tomorrow you also need Claude's help with a one-time, approved task: wording a sensitive note about a board member's departure. You don't want that topic to be remembered. What should you do?",
+      "correct": [
+        "Correct the saved office location in memory, and use an incognito chat for the note about the departure"
+      ],
+      "wrong": [
+        "Correct Claude again at the start of each travel chat, and delete the chat about the departure afterward",
+        "Turn memory off completely, so that neither Boston nor the departure can ever appear in later chats",
+        "Use incognito chats for travel and for the note, since incognito chats do not use the saved office location"
+      ],
+      "explanation": "Fix a wrong memory where it is stored, and use incognito for a one-time topic that shouldn't be remembered. Corrections inside separate chats haven't updated the saved fact. Turning memory off, or going incognito for all travel, also throws away correct preferences such as morning flights."
+    },
+    {
+      "role": "Executive assistant",
+      "objective": "2.3",
+      "question": "Claude has drafted two documents from this week's emails and calendar. The first is a packing and travel plan for the CEO, who leaves tomorrow at 7 a.m. The second is a summary of a supplier dispute, which the CEO will use tonight in a call with the supplier's lawyer. The summary says that the supplier “admitted the delay was its fault.” You find an email in which the supplier writes, “We regret the delay.” You have 30 minutes in total. What should you do?",
+      "correct": [
+        "Correct the summary, ask your legal team to check the point, and check the flight time with what is left"
+      ],
+      "wrong": [
+        "Check the travel plan first, since the CEO leaves early and a wrong flight time could not be put right",
+        "Change “admitted” to “appeared to admit” in the summary, then use the remaining time for the travel plan",
+        "Send both documents with a note that they were drafted by Claude and that the CEO should verify key facts"
+      ],
+      "explanation": "An apology is not an admission of fault, and using that claim with a lawyer could harm the company. It needs correcting and someone qualified to look at it. Softer wording keeps the unsupported idea. The flight time is quick to confirm afterward, so both needs can be met."
+    },
+    {
+      "role": "Product manager",
+      "objective": "2.2",
+      "question": "Claude analyzes 3,000 user comments, which have been stripped of identifying details, and reports the “top five complaints” with percentages. The first is “slow syncing, 31%.” You ask how it counted, and it explains that it read the comments and estimated the shares. Your engineering lead wants to assign a team of six to syncing on the strength of the 31%. Syncing is mentioned in many of the comments that you have read yourself. What should you do before the team is assigned?",
+      "correct": [
+        "Define the categories, have every comment labeled and counted with code, and check a sample of labels by hand"
+      ],
+      "wrong": [
+        "Ask Claude to estimate the shares again in a new chat, and go ahead if slow syncing is still the top complaint",
+        "Go ahead, since your own reading of the comments confirms that slow syncing is a common complaint",
+        "Present the result as “about a third of users,” since a rounded figure does not claim too much precision"
+      ],
+      "explanation": "The percentages were stated precisely but never counted. A decision about six people needs categories that are defined, labels that can be checked and a real count. A second estimate isn't independent evidence, and your impression that syncing is common says nothing about 31%. Rounding only hides the problem."
+    },
+    {
+      "role": "Product manager",
+      "objective": "1.3",
+      "question": "You ask Claude for a product brief on shared budgets for couples. You give it the user research, the goals, the format and the length. The brief is well organized, but it describes features for families with children, which your research covers only briefly. You reply, “Focus on couples.” The new version says “couples” everywhere but keeps the pocket-money feature. You look at your prompt again and see that the goal reads “help households manage money together.” What is the best next step?",
+      "correct": [
+        "Rewrite the goal to name couples without children, say that family features are out of scope and run it again"
+      ],
+      "wrong": [
+        "Reply that the pocket-money feature should be removed, since it is the only family feature still in the brief",
+        "Remove the sections on families from the research file, so that Claude can draw only on material about couples",
+        "Switch to a more capable model with the same prompt, since Claude should have understood the first correction"
+      ],
+      "explanation": "The source of the drift is an ambiguous goal in your own prompt. “Households” includes families, so each version keeps pulling that way. Fix the goal and set the boundary. Removing one feature at a time treats symptoms, and a stronger model would still be following the stated goal."
+    },
+    {
+      "role": "Product manager",
+      "objective": "6.2",
+      "question": "You want Claude to find patterns in 5,000 support messages. The company workspace is approved for user data. An external research agency will then receive the findings with sample messages. A colleague has replaced all the names with numbers. You read ten messages and find this one: “I'm the only vet in Millbrook, and the app shows my clinic's income to my ex-husband.” What should you do before the agency receives anything?",
+      "correct": [
+        "Share the findings with samples that have been rewritten or removed wherever details could identify someone"
+      ],
+      "wrong": [
+        "Share the findings and the samples, since the names have been replaced and the workspace was approved",
+        "Share the findings and the samples under a confidentiality agreement, since the agency will then protect them",
+        "Share only the messages without any place names, since locations are what make a person identifiable"
+      ],
+      "explanation": "The message identifies its author without a name, through a combination of job, place and situation. Your privacy promise covers anything that leaves the company. Approval of your own workspace doesn't extend to an agency, a contract doesn't make the messages anonymous, and place names are only one of the clues."
+    },
+    {
+      "role": "Public policy officer",
+      "objective": "2.1",
+      "question": "An elected official asks for a briefing on whether free bus travel for people under 18 has worked elsewhere. Claude's draft covers four cities, with sources that you have verified. All four report higher ridership. You remember reading about two cities that ended similar programs because of cost, and a quick search confirms it. The draft doesn't mention them. The official supports the idea and has said that she hopes for “good examples.” How should you treat the draft?",
+      "correct": [
+        "Revise it to include the cities that ended their programs and why, so that the briefing answers the question"
+      ],
+      "wrong": [
+        "Use it as it is, since each source has been verified and the official has asked to see good examples",
+        "Use it as it is, but add a line saying that results in other cities may differ from the ones that are described here",
+        "Revise it to remove the ridership figures, since the four cities may not be comparable with your region"
+      ],
+      "explanation": "The question is whether the idea worked elsewhere. Four verified successes without the known failures give a false answer. What the reader hopes to hear doesn't change what she needs to know. A vague line about other results isn't a substitute for facts that you already have."
+    },
+    {
+      "role": "Public policy officer",
+      "objective": "6.3",
+      "question": "Your authority published a report that Claude helped to draft. The published version has no AI disclosure. You ask three colleagues about it. All of them know the rule and can explain it. They say that the publishing system has no field for the disclosure and that the communications team deletes it as “clutter” when someone adds it by hand. Two earlier reports have the same problem. Which corrective action would close the gap?",
+      "correct": [
+        "Agree with communications on a fixed place for the disclosure, and correct the three reports already published"
+      ],
+      "wrong": [
+        "Send all staff a reminder of the disclosure rule, and ask them to confirm in writing that they have read it",
+        "Rewrite the policy to explain more clearly why disclosure matters and what the wording should look like",
+        "Ask the authors to mention AI assistance in the press release, since that text is not changed by communications"
+      ],
+      "explanation": "People know the rule, and the process defeats it. This is neither a training gap nor an unclear policy. The fix has to change the step where the disclosure is lost, and it should repair what is already public. A reminder or a clearer policy would meet the same obstacle."
+    },
+    {
+      "role": "Restaurant operations lead",
+      "objective": "4.3",
+      "question": "Every Monday, you spend four hours on the managers' briefing. You download waste figures from 45 spreadsheets in Drive, add them up, pick the three worst items, write advice and paste everything into an email. When you were ill, your deputy produced a briefing with different categories and two wrong totals. She will take over the task in the spring. Which redesign best prepares for that?",
+      "correct": [
+        "A Project with the Drive connector, code for the totals and a Skill for the format, with written checks that she tests"
+      ],
+      "wrong": [
+        "A detailed checklist of your current manual steps, with screenshots, that she can follow every Monday morning",
+        "A saved chat that contains your best briefing, which she can continue each week by pasting in the new figures",
+        "A Project that contains this year's briefings, so that Claude can learn the pattern and write the next one for her"
+      ],
+      "explanation": "A workflow that someone else will own needs reliable inputs, exact totals, a fixed format and explicit checks, and she should test it before she takes over. A checklist documents the manual work but keeps the copying and adding. Past briefings show the look of the result, not how to get the numbers right."
+    },
+    {
+      "role": "Restaurant operations lead",
+      "objective": "2.4",
+      "question": "Claude has created a new allergen overview for the menu from the sheets in your Project. The food-safety officer has approved the content. Waiters need to answer a guest's question within seconds, at the table, on a phone. Head office also wants the same data for its ordering system, which accepts only files with fixed columns. Which two outputs should you ask for?",
+      "correct": [
+        "A simple lookup page for phones, where staff choose an allergen or a dish and see the approved answer",
+        "A structured file with the columns the ordering system needs, compared with the approved overview"
+      ],
+      "wrong": [
+        "A well-designed PDF of the whole overview, which waiters can open on their phones and search",
+        "A chat answer that lists each dish and its allergens, which head office can copy into its system",
+        "A short paragraph for each dish that explains its ingredients and allergens in friendly language"
+      ],
+      "explanation": "Two audiences need two formats: instant lookup for people on the floor and clean columns for a system. Both must stay faithful to what was approved. A long PDF is slow at the table, and text copied from a chat doesn't give a system fixed columns."
+    },
+    {
+      "role": "Restaurant operations lead",
+      "objective": "4.1",
+      "question": "Food waste costs $40,000 a month, and you must present a plan to reduce it. You have waste logs, sales data and staff comments. You asked Claude for “a plan to cut waste by 20%.” It gave sensible general advice: smaller portions, better storage and staff training. None of it refers to your restaurants. Your director wants to know what to do first, where and what it will save. How should you restart the work?",
+      "correct": [
+        "Analyze the data with code to find where waste arises, then have Claude build actions, owners and savings on that"
+      ],
+      "wrong": [
+        "Ask Claude to make the same plan more specific, with a figure for the savings from each of the three measures",
+        "Research how other restaurant chains have cut their waste, then choose the measures that are used most often",
+        "Ask each restaurant manager for three ideas, then have Claude combine them into a single plan for all 45"
+      ],
+      "explanation": "A plan that says what to do first and where has to start from your own data. Asking for more detail without analysis invites invented savings figures. What works for other chains, or what managers suggest, can add ideas later but doesn't show where your $40,000 is being lost."
+    }
+  ]
+}

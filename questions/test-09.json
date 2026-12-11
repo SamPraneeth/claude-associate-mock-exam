@@ -1,0 +1,222 @@
+{
+  "roles": [
+    {
+      "title": "Office manager at a law firm",
+      "context": "You run the administration for 25 lawyers. You use Claude for schedules, supplier comparisons and internal guides. A shared Project answers staff questions about office rules. Client files are confidential and are not part of your work with Claude. Partners approve changes to office rules."
+    },
+    {
+      "title": "Fleet manager",
+      "context": "You are responsible for 300 delivery vans. You use Claude with code execution to study fuel, repair and accident data, and a Project to prepare monthly reports. Data on individual drivers is confidential. Decisions about employees need the involvement of HR."
+    },
+    {
+      "title": "Community engagement officer",
+      "context": "You organize public consultations for a city that is redesigning its center. You use Claude to sort comments, prepare meetings and write reports. The council decides on the basis of your reports. Residents have accused earlier reports of hiding unpopular opinions."
+    },
+    {
+      "title": "Category manager in retail",
+      "context": "You choose the coffee and tea range for 400 supermarkets. You use Claude for market research, sales analysis and supplier negotiations. Purchase prices are confidential. Shelf changes cost money and can be made only twice a year."
+    },
+    {
+      "title": "Volunteer coordinator at a hospice",
+      "context": "You recruit, train and schedule 90 volunteers who visit seriously ill people. You use Claude for training material, schedules and letters. Volunteers' notes about patients are confidential health information. Families often write to you in very difficult moments."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Office manager at a law firm",
+      "objective": "5.3",
+      "question": "Staff use the Project to ask about office rules. You have noticed that Claude answers questions which the rules don't cover, such as “May I bring my dog on Fridays?”, with a friendly guess. Two employees relied on such answers. The instructions say: “You are a helpful assistant for office questions. Use the uploaded rules. Be friendly.” You can't foresee every question. Which addition to the instructions solves the problem?",
+      "correct": [
+        "“If the rules don't cover a question, say so, don't guess, and refer the person to the office manager.”"
+      ],
+      "wrong": [
+        "“Dogs, plants, guests and parking are not covered by the rules, so don't answer questions about them.”",
+        "“Be accurate, think carefully before you answer, and check the uploaded rules twice for each question.”",
+        "“If the rules don't cover a question, suggest the answer that would be usual in a well-run law firm.”"
+      ],
+      "explanation": "The instructions never said what to do when the rules are silent, so Claude tried to be helpful. A general rule for that situation covers all the questions you can't foresee. A list of topics covers only those you thought of, and more care doesn't create a rule that isn't there."
+    },
+    {
+      "role": "Office manager at a law firm",
+      "objective": "5.2",
+      "question": "The office rules exist in three places: a handbook from 2023 in the Project's files, a page on the intranet and a Drive document that the partners update after each meeting. The three differ on remote work. The partners confirm that the Drive document is the only valid version. The firm's IT team can connect Drive to Claude, but not the intranet. Staff also read the intranet page directly. What should you do?",
+      "correct": [
+        "Connect the Drive document, remove the 2023 handbook, and have the intranet page replaced by a link to the document"
+      ],
+      "wrong": [
+        "Connect the Drive document and keep the 2023 handbook, so that Claude can explain how the rules have changed",
+        "Copy the Drive document into the Project's files once a year, and remove both the 2023 handbook and the intranet page",
+        "Connect the Drive document, remove the handbook and leave the intranet page, since Claude doesn't use it"
+      ],
+      "explanation": "There should be one valid source, kept current by its owners and used by Claude and people alike. Keeping the old handbook preserves the contradiction. A yearly copy of a document that changes after each meeting is soon wrong. If the intranet page stays, staff will still get conflicting answers, even if Claude doesn't."
+    },
+    {
+      "role": "Office manager at a law firm",
+      "objective": "3.1",
+      "question": "You need to choose a new coffee machine contract, a one-time decision. You have four offers as PDFs, and a partner wants a one-page comparison tomorrow. A colleague, who is enthusiastic about Claude, suggests setting up a Project with instructions, building a Skill for comparing offers and connecting the suppliers' email threads. You don't expect another decision like this for five years. What is the best approach?",
+      "correct": [
+        "Upload the four PDFs to a normal chat, ask for the comparison and check the figures against the offers"
+      ],
+      "wrong": [
+        "Set up a Project with the four offers and instructions, since the partner may have more questions later on",
+        "Build the Skill, since comparing offers is a procedure and the firm will compare other kinds of offers too",
+        "Use research, since it can compare the four offers with everything else that is available on the market"
+      ],
+      "explanation": "Capabilities should match the need. This is a small, one-time task with all its material at hand, so a chat and a check are enough. Projects and Skills pay off when work is repeated. Research would answer a broader question than the partner asked."
+    },
+    {
+      "role": "Fleet manager",
+      "objective": "2.1",
+      "question": "The director asked for “the ten vans that we should replace first.” Claude ranked all 300 by repair cost over the last 12 months, using code. The ranking is correct. You look at the top ten: four of them had one expensive accident repair and are only two years old. Several eight-year-old vans with constant small faults are in places 15 to 30. The director will order new vans from your list this afternoon. What is the right judgment?",
+      "correct": [
+        "Not yet fit for purpose: the sums are right, but repair cost alone doesn't show which vans should go first"
+      ],
+      "wrong": [
+        "Ready to use: the ranking was computed with code, it is correct, and it shows where the money has been spent",
+        "Not yet fit for purpose: the code should be run again, since new vans can't have the highest repair costs",
+        "Ready to use with a note: tell the director that four of the ten vans on the list are only two years old"
+      ],
+      "explanation": "The calculation answers a different question from the one asked. Replacement depends on age, recurring faults and future cost, not on one accident. The data isn't wrong, so running the code again gives the same list. A note admits the problem but still hands over the wrong ten vans."
+    },
+    {
+      "role": "Fleet manager",
+      "objective": "6.3",
+      "question": "Claude's analysis, which you requested by depot, also lists the “20 riskiest drivers” by name. You didn't ask for it. The accident data contained the names, and you had not removed them. A depot manager sees the list on your screen and asks for a copy, “just to keep an eye on them.” The list takes no account of routes: night drivers in the city have more accidents everywhere. What should you do?",
+      "correct": [
+        "Refuse the copy, delete the list, remove the names from the data and report the slip if your policy requires it"
+      ],
+      "wrong": [
+        "Give him the list in confidence, since he is responsible for the safety of the drivers in his depot",
+        "Refuse the copy, but use the list yourself to plan extra safety training for the 20 drivers who are on it",
+        "Correct the list for routes and night work, then give it to him, since it would then treat the drivers fairly"
+      ],
+      "explanation": "Three things went wrong: confidential names were in the data, the output judged individuals, and the ranking is unfair. Passing it on, or acting on it quietly, would affect employees without HR. Correcting the statistics would improve the list but not make it yours to share."
+    },
+    {
+      "role": "Fleet manager",
+      "objective": "5.4",
+      "question": "The monthly report has always shown fuel cost “per 100 km.” Since this month, it shows “per mile,” and the comments are in a more casual tone. The instructions, which define “per 100 km,” are unchanged. The files are the same. No Skill is used. You ask two colleagues to run the same request: both get “per 100 km” and the usual tone. You remember telling Claude last week, in a private chat about a road trip in the United States, that you prefer miles and a relaxed style. What should you do?",
+      "correct": [
+        "Review your own memory and preferences, remove or limit what you said about miles and style, then run it again"
+      ],
+      "wrong": [
+        "Rewrite the Project instructions to say “never use miles” and “always use a formal tone,” then run it again",
+        "Build a Skill for the monthly report, since instructions alone are evidently not able to keep the format stable",
+        "Ask your two colleagues to produce the report from now on, since the Project works correctly for them"
+      ],
+      "explanation": "The test with colleagues shows that the shared setup is fine and that the cause is personal to you. The private chat explains both symptoms. Stronger instructions or a new Skill would add complexity to a Project that isn't broken, and your saved preference could still surface somewhere else."
+    },
+    {
+      "role": "Community engagement officer",
+      "objective": "2.3",
+      "question": "The consultation closed with 2,400 comments. Claude has sorted them by topic and drafted the report. The council votes on Thursday. You have one day for checks. The draft says that “most residents support closing Market Street to cars.” You can check the spelling of names, the totals by topic, the layout of the charts or the statement on Market Street. A journalist has already asked for the report. What should come first?",
+      "correct": [
+        "The statement on Market Street: recount the comments for and against, and read a sample of both"
+      ],
+      "wrong": [
+        "The totals by topic: if those are right, the statements that are based on them must be right as well",
+        "The charts: the council and the press will look at them first, and will remember them longer than the text",
+        "The names: a misspelled name in a public report would show residents that their comments weren't taken seriously"
+      ],
+      "explanation": "This sentence could decide the vote and is the kind of claim for which earlier reports were criticized. Totals by topic show how many people wrote about Market Street, not which side they took. Charts and names matter too, but an error there doesn't change a council decision."
+    },
+    {
+      "role": "Community engagement officer",
+      "objective": "4.2",
+      "question": "For the next consultation, you consider what Claude should do. The tasks are: sort comments by topic, find duplicates, summarize each topic, decide which concerns the council must answer and reply to residents who describe personal hardship, such as a shop owner who fears closing. Your deputy wants Claude to do all of it, “because it's more neutral than we are.” What is the best answer?",
+      "correct": [
+        "Claude sorts, finds duplicates and drafts summaries that you check; people choose the concerns and write personal replies"
+      ],
+      "wrong": [
+        "Claude does everything except the replies, since its neutrality is an advantage in choosing which of the concerns matter the most",
+        "Claude does everything, and you publish the method, so that residents can see how their comments were handled",
+        "Claude sorts and finds duplicates only, since a summary always involves a choice and could hide opinions"
+      ],
+      "explanation": "Sorting and drafting can be checked against the comments. Deciding what elected officials must answer is a public judgment for which someone must be accountable, and Claude isn't free of bias. A person in hardship deserves a person's reply. Summaries are acceptable because you can compare them with the originals."
+    },
+    {
+      "role": "Community engagement officer",
+      "objective": "1.1",
+      "question": "You ask Claude for an invitation to a public meeting about the new center. You give the date, the place, the topic and the request “friendly, inviting, max. 120 words.” The text is friendly. At the last meeting, hardly any shop owners or parents came, and those are the groups whose opinions are missing. Shop owners work until 7 p.m., and parents need childcare. The meeting is at 7:30 p.m., and childcare is available. None of this was in your prompt. Which prompt would serve the purpose best?",
+      "correct": [
+        "One that says whom you need to reach, what keeps them away, and that the time and the childcare solve it"
+      ],
+      "wrong": [
+        "One that asks for a warmer and more personal tone, so that more residents feel welcome at the meeting",
+        "One that asks for three versions in different styles, so that you can choose the most inviting of them",
+        "One that asks Claude to act as an expert in public participation, who knows how to attract missing groups"
+      ],
+      "explanation": "The purpose is to bring in two particular groups, and the facts that would persuade them were left out. Claude can't know about the closing time or the childcare. Warmth, variety or an expert role would improve the wording of an invitation that still doesn't answer their reasons for staying away."
+    },
+    {
+      "role": "Category manager in retail",
+      "objective": "4.1",
+      "question": "You must recommend which 30 of 180 coffee products to drop in the spring. You have sales by store, margins and a study on customer habits. You asked Claude for “the 30 weakest products.” It listed the 30 with the lowest sales. Nine of them are the only decaffeinated products in their stores, and the study says that customers who can't find decaf change supermarkets. The next chance to correct the shelves is in the fall. How should you proceed?",
+      "correct": [
+        "Define what “weak” means, including margin and customer need, then analyze with code and test the list against the study"
+      ],
+      "wrong": [
+        "Take the nine decaffeinated products off the list, and add the nine products that have the next lowest sales",
+        "Keep the list of 30, since sales are the most objective measure, and watch what the decaf customers do until the fall",
+        "Ask Claude to read the study and to choose the 30 products that customers would miss the least"
+      ],
+      "explanation": "The work skipped the first step, which is deciding what the recommendation must achieve. Once the criteria are set, the analysis can apply them to all 180 products. Swapping nine products fixes the problem you happened to notice. Choosing by the study alone ignores sales and margins."
+    },
+    {
+      "role": "Category manager in retail",
+      "objective": "3.2",
+      "question": "Before a negotiation, you ask Claude to work out how a supplier might react to three different offers, given your margins, its competitors and last year's talks. You use a fast model, since “it's only preparation.” The answer is fluent and repeats your own points. The contract is worth $14 million. On the same day, you use the most capable model at high effort to shorten product names to 20 characters, which takes a long time. What would you change?",
+      "correct": [
+        "Swap them: a capable model with more effort for the negotiation, and a fast one for the names, with a quick check"
+      ],
+      "wrong": [
+        "Use the most capable model for both, since product names appear in 400 stores and any errors would be visible to customers",
+        "Keep the fast model for the negotiation, since it's only preparation and you make the decisions yourself",
+        "Use the fast model for both, but give it a longer and more detailed prompt for the negotiation"
+      ],
+      "explanation": "The choice should follow the difficulty and the stakes, not the label “preparation.” Thinking through several parties' reactions for a $14 million contract needs depth. Shortening names is simple and easy to check. A longer prompt helps any model, but it doesn't replace reasoning ability when the problem is complex."
+    },
+    {
+      "role": "Category manager in retail",
+      "objective": "1.3",
+      "question": "You ask Claude to compare your tea range with those of three competitors, and you attach your own product list. The answer is confident and detailed about your range, but vague about the others: “Competitor B likely offers several herbal teas.” You reply, “Be more specific about the competitors.” The next answer gives exact numbers for each competitor, without any source. You have not used research. What went wrong, and what should you do?",
+      "correct": [
+        "Claude has no data on the competitors: gather it with research or store visits, and don't use the new numbers"
+      ],
+      "wrong": [
+        "The first prompt was too vague: ask for a table with the same columns for all four, and use the new numbers",
+        "The chat has become confused: start a new one with the same attachment, and ask for exact numbers at once",
+        "The second answer solved the problem: use the numbers, but mark them as estimates in your comparison"
+      ],
+      "explanation": "The first answer was vague because the information was missing. Your reply demanded precision without supplying any, so the numbers have no known basis. A better table or a new chat doesn't add data. Calling the figures “estimates” suggests that someone estimated them from something."
+    },
+    {
+      "role": "Volunteer coordinator at a hospice",
+      "objective": "6.1",
+      "question": "Four ideas are on the table. One: Claude drafts the monthly schedule from volunteers' available times. Two: Claude creates practice conversations for training, with invented patients. Three: Claude reads volunteers' notes on patients to predict who will need a visit most urgently. Four: Claude answers letters from grieving families in your name, and you read a few of them each month. Which assessment is right?",
+      "correct": [
+        "One and two are suitable with checks; three uses banned health data; four replaces a person where one is needed"
+      ],
+      "wrong": [
+        "One, two and four are suitable with checks; three is the only problem, since it uses confidential health data",
+        "One and two are suitable with checks; three is suitable without patients' names; four needs a person to reply",
+        "Only one is suitable; practice conversations about dying should be written by people with real experience"
+      ],
+      "explanation": "Judge each idea by its data and by what the task demands. The notes are health information about identifiable people, and leaving out a name doesn't change that when a visit has to be planned for someone. Letters to grieving families need real attention, and reading a few afterward isn't that. Invented training cases that experts check are fine."
+    },
+    {
+      "role": "Volunteer coordinator at a hospice",
+      "objective": "4.3",
+      "question": "Every new volunteer gets an introduction. You write it each time from memory with Claude's help. Some volunteers learn about the confidentiality rules and others don't. In the fall, three regional coordinators will take over the introductions for their own areas. Local contacts and parking differ, but everything else should be the same. The rules are reviewed each January. Which solution will hold up best over time?",
+      "correct": [
+        "A shared Skill with the fixed content and a checklist, local details as inputs, and a named owner for the January review"
+      ],
+      "wrong": [
+        "One perfect introduction as a document, which the coordinators copy and adapt to their own region as they see fit",
+        "A separate Project for each coordinator, with its own version of the introduction, all the rules and the local details",
+        "A long prompt with all the rules, which you send to the coordinators and update whenever one of them asks for it"
+      ],
+      "explanation": "Fixed content, variable local details, a check and someone who owns the updates: together they keep three people consistent for years. Copies that each person adapts, or separate versions in three Projects, drift apart after the first change. A prompt that is updated on request has no owner and no date."
+    }
+  ]
+}

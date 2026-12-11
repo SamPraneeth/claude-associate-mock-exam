@@ -1,0 +1,222 @@
+{
+  "roles": [
+    {
+      "title": "Museum exhibitions manager",
+      "context": "You plan exhibitions at a city museum. You use Claude for wall texts, loan letters and visitor surveys. Curators approve all historical claims. Lenders' insurance values and private addresses are confidential. Visitors include school groups, tourists and specialists."
+    },
+    {
+      "title": "Supply chain planner",
+      "context": "You plan stock for a chain of 120 pharmacies. You use Claude with code execution to study demand, and a Project that holds supplier rules. Running out of some medicines can harm patients. A pharmacist must approve any replacement of one medicine by another."
+    },
+    {
+      "title": "Internal communications lead",
+      "context": "You write for 7,000 employees at an airline. You use Claude for announcements, leaders' speeches and the weekly newsletter. A Skill applies the house style. Announcements about jobs or pay must be approved by HR and by the works council."
+    },
+    {
+      "title": "Consultant in a small firm",
+      "context": "You advise family businesses on handing over to the next generation. You work alone with one assistant. You use Claude for research, financial comparisons and client reports. Your clients' family conflicts and finances are highly sensitive, and your contract promises that only you and your assistant will see them."
+    },
+    {
+      "title": "Customer insights manager",
+      "context": "You run surveys and interviews for a furniture retailer. You use Claude to study results and present them to product teams. The teams act quickly on what you tell them. Interview participants were promised that their words would be used only without their names."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Museum exhibitions manager",
+      "objective": "1.1",
+      "question": "You ask Claude for a 60-word wall text about a 1920s fishing boat. Your prompt gives the boat's history from the curator's notes, the word limit and the request “make it engaging for our visitors.” The text is lively, but teachers say that 10-year-olds don't understand “prow” and “clinker-built,” while specialists find it thin. The museum's rule is that the main wall text serves school groups, and that a separate leaflet serves specialists. You have 40 more texts to write. What should you change in the prompt?",
+      "correct": [
+        "Name 10-year-old readers as the audience, say that specialists have a leaflet, and ask for difficult terms to be explained"
+      ],
+      "wrong": [
+        "Ask for a text that is simple enough for children and detailed enough for specialists, still within 60 words",
+        "Ask Claude to write as an experienced museum educator who knows how to make history engaging for everyone",
+        "Raise the limit to 120 words, so that the text can explain the technical terms and also add some more detail for the specialists"
+      ],
+      "explanation": "“Our visitors” hides a choice that the museum has already made. Naming the real audience, and saying who is served elsewhere, lets Claude decide what to keep. Serving everybody in 60 words is the conflict that produced the weak text. An educator role adds style but not the decision."
+    },
+    {
+      "role": "Museum exhibitions manager",
+      "objective": "2.2",
+      "question": "For a catalog, Claude drafts an essay on a painter from the curator's notes and its own background knowledge. One paragraph says that she “exhibited at the 1931 Venice Biennale, where a critic called her work ‘the quiet revolution of the north.’” The curator's notes mention a trip to Venice in 1931 but no exhibition and no critic. The curator is abroad until Monday, and the catalog goes to print on Friday. Your designer loves the phrase and has made it the chapter title. What should you do?",
+      "correct": [
+        "Take out the exhibition, the quotation and the title unless a reliable source confirms them before Friday"
+      ],
+      "wrong": [
+        "Keep the paragraph, since the notes confirm that she was in Venice in 1931, and ask the curator on Monday",
+        "Keep the exhibition but remove the quotation, since the trip to Venice makes the exhibition very likely",
+        "Ask Claude for the source of the quotation, and keep the paragraph if it gives a newspaper and a date"
+      ],
+      "explanation": "A true detail, the trip, has been extended into two specific claims that nothing supports. A likely exhibition is still unverified, and a newspaper and date supplied by Claude could be invented as well. Print can't be corrected on Monday, so without confirmation the claims have to go."
+    },
+    {
+      "role": "Museum exhibitions manager",
+      "objective": "4.3",
+      "question": "Each exhibition needs about 25 loan letters. At present, your assistant copies an old letter, changes the details and sometimes leaves in the previous lender's name or insurance value. The details are in a spreadsheet. The legal wording changes about once a year. Letters must be checked before they are sent, because an error in an insured value can be costly. Which process would be the most reliable?",
+      "correct": [
+        "A Skill with the approved wording that fills each letter from the spreadsheet, and a check of names and values"
+      ],
+      "wrong": [
+        "A Project with the best old letters, so that Claude can write new ones in the same style for your assistant",
+        "A prompt that asks Claude to look for the previous lender's details in each letter that your assistant has copied",
+        "A Skill with the approved wording that fills each letter from the spreadsheet and sends it to the lender"
+      ],
+      "explanation": "The errors come from starting with someone else's letter. Generating each one from approved wording and the spreadsheet removes that cause, and a person still checks what is costly to get wrong. Old letters in a Project bring other lenders' details back in. Sending automatically drops the required check."
+    },
+    {
+      "role": "Supply chain planner",
+      "objective": "2.3",
+      "question": "Claude's forecast, computed with code, suggests orders for 900 products. For 896, the suggestions are close to last month's. Four stand out. Sunscreen is up 60% in May. Bandages are down 12%. A heart medicine is down 70%. Vitamin C is up 20%. The order closes in two hours. You can look closely at one or two products. The data for the heart medicine shows no sales in 30 stores for the last two weeks. What should you do first?",
+      "correct": [
+        "Find out why 30 stores show no sales of the heart medicine, and hold that order until a person has confirmed it"
+      ],
+      "wrong": [
+        "Check the sunscreen order, since it is the largest increase and unsold stock would be the most expensive mistake",
+        "Accept all four changes, since the forecast was computed with code and 896 of its 900 suggestions look normal",
+        "Reduce the cut in the heart medicine from 70% to 35%, which limits the risk if the forecast turns out to be wrong"
+      ],
+      "explanation": "The heart medicine combines the worst consequence with a sign of bad data: no sales could mean no stock or a reporting fault, not a lack of demand. Code calculates exactly from whatever it is given. Halving the cut is a guess in the middle, without finding out what is true."
+    },
+    {
+      "role": "Supply chain planner",
+      "objective": "3.2",
+      "question": "You use Claude for two recurring jobs. Every hour, it sorts about 300 short delivery messages into “on time,” “late” or “problem,” and staff see the original message beside each label. Once a month, it helps you to redesign stock rules under limits on budget, storage and patient safety. You use one mid-level model for both. The sorting is accurate but slow at busy times, and the monthly work misses interactions between the limits. What should you change?",
+      "correct": [
+        "Use a faster model for sorting after testing it on real messages, and a more capable one with higher effort for the rules"
+      ],
+      "wrong": [
+        "Use the most capable model with higher effort for both jobs, since mistakes in either one could affect patients",
+        "Use a faster model for both jobs, and spend the time you save on checking the monthly stock rules by hand",
+        "Keep the model for both jobs, but write longer prompts that explain the limits and the three labels in a lot more detail"
+      ],
+      "explanation": "The two jobs fail in opposite directions, one on speed and the other on depth, so they need different choices. Sorting is simple, and staff can see the original. Testing confirms that the faster model is good enough. One setting for both, or longer prompts, leaves one of the problems unsolved."
+    },
+    {
+      "role": "Supply chain planner",
+      "objective": "5.4",
+      "question": "Your Project suggests replacement products when one is out of stock, for a pharmacist to approve. For two weeks, pharmacists have rejected more suggestions than usual. All the rejected ones involve a supplier whose contract ended on the 1st. The supplier file in the Project still lists it. A colleague has noticed that a new model was also released on the 1st and is now selected by default. He proposes returning to the previous model. What should you do?",
+      "correct": [
+        "Update the supplier file, then rerun the rejected cases to see whether the suggestions are now acceptable"
+      ],
+      "wrong": [
+        "Return to the previous model, then rerun the rejected cases to see whether the suggestions improve",
+        "Do both at the same time, since updating the file and changing the model are each quick and easy to do",
+        "Tell pharmacists to reject the former supplier's products, since they are checking each suggestion anyway"
+      ],
+      "explanation": "Two things happened on the same date, but every rejected case shares one fact: a supplier that is no longer valid and is still in the file. Start with the cause that explains the pattern, then test it. Changing both at once hides which one mattered. Relying on rejections keeps the error in the system."
+    },
+    {
+      "role": "Internal communications lead",
+      "objective": "4.2",
+      "question": "The airline will close one of its offices. You are planning the communication. The tasks are: (1) collect facts from the project team, (2) draft a question-and-answer page, (3) tell the 80 affected employees, (4) translate the approved page into four languages and (5) answer individual questions about personal circumstances. A leader suggests a Claude-written email for step 3 and a Claude chat page for step 5, “so that everyone gets the same quality.” What should you recommend?",
+      "correct": [
+        "Claude supports 1, 2 and 4 with review and approval; managers and HR handle 3 and 5 in person"
+      ],
+      "wrong": [
+        "Claude supports 1 to 4 with review and approval; HR handles 5, as it concerns personal circumstances",
+        "Claude supports all five steps, as long as HR and the works council have approved each text beforehand",
+        "Claude supports 4 only; people do everything else, since the subject is too sensitive for AI assistance"
+      ],
+      "explanation": "Telling people that their workplace is closing, and answering questions about their own lives, requires empathy and accountability. An approved email is still an impersonal way to deliver that news. Collecting facts, drafting and translating can be checked, so refusing help there has no benefit."
+    },
+    {
+      "role": "Internal communications lead",
+      "objective": "1.3",
+      "question": "The CEO wants a two-minute speech for a safety award. You gave Claude the occasion, the audience, the length and five facts. The first draft was stiff. You replied “more personal.” The second draft had an invented childhood memory. You replied “no invented stories.” The third was stiff again. The CEO has a true story about a mechanic who stopped a departure, which she told you last week. You have used four rounds and still have one hour. What is the best next step?",
+      "correct": [
+        "Give Claude the true story and two lines in the CEO's own words, and ask for a new draft built around them"
+      ],
+      "wrong": [
+        "Ask for a version between the second and the third draft, personal in tone but without any invented facts",
+        "Start a new chat with the same prompt, since the first one now contains too many conflicting instructions",
+        "Ask for five different drafts, then combine the most personal sentences from each of them into one speech"
+      ],
+      "explanation": "“Personal” needs personal material. Without it, Claude can only invent or stay general, and that explains the swing between drafts. You have what is missing. A compromise between two failures, a fresh start with the same prompt or more variations all leave the gap unfilled."
+    },
+    {
+      "role": "Internal communications lead",
+      "objective": "2.1",
+      "question": "HR and the works council approved an announcement about a new shift system. You ask Claude to shorten it from 600 to 200 words for the staff app. The short version is clear, and it matches the house style. The original said, “Employees may request an exception until March 31.” The short version says, “Employees can request an exception.” Your colleague says that the full text is linked below it, so nothing has been lost. The app sends a notification at noon. How do you assess the short version?",
+      "correct": [
+        "It needs correction: the deadline affects people's rights, so it goes back in, and the approvers see the change"
+      ],
+      "wrong": [
+        "It is ready: the full approved text is linked, and people who need an exception will read that version",
+        "It is ready: shortening always removes details, and the approvers accepted the content of the announcement",
+        "It needs correction: the short version should contain every fact from the original, only in fewer words"
+      ],
+      "explanation": "Not every detail matters equally. A missed deadline would cost someone a right, and most people will read only the short text. A link doesn't repair a message that misleads by omission. Demanding every fact misses the purpose of a short version, which is to keep what readers must act on."
+    },
+    {
+      "role": "Consultant in a small firm",
+      "objective": "5.1",
+      "question": "You keep one Project for each client family. Your assistant suggests one large Project called Clients, so that Claude can “learn from all the cases” and suggest solutions. She points out that your report structure and your method for comparing tax options are the same for every family. Last month, you updated that method and had to change it in nine Projects. You missed two of them. What is the best solution?",
+      "correct": [
+        "Keep one Project for each family, and move the report structure and the tax method into Skills that all of them use"
+      ],
+      "wrong": [
+        "Keep one Project for each family, and make a checklist so that each update of the method reaches all nine",
+        "Create one Project for all the families, and replace their names with codes so that all the cases stay confidential",
+        "Create one Project for the method and the report structure, and upload a family's files to a chat when needed"
+      ],
+      "explanation": "The families must stay isolated, so the separate Projects are right. What failed was keeping nine copies of a shared procedure, and a Skill solves that. A checklist manages the copies without removing them. Codes don't hide families whose stories are recognizable, and one family's details could surface in another's advice."
+    },
+    {
+      "role": "Consultant in a small firm",
+      "objective": "6.2",
+      "question": "A client's brother, who isn't your client, asks for “the general picture” of the handover plan. Separately, you want Claude to help you compare this family's situation with published studies. Your notes contain names, debts and a diagnosis. Your workspace is approved for client data that a task requires. Your assistant suggests an incognito chat for the comparison, “so that we can paste in everything.” Which approach to the comparison is right?",
+      "correct": [
+        "Describe the situation in general terms, without names, the diagnosis or exact amounts, and compare that with the studies"
+      ],
+      "wrong": [
+        "Paste the full notes into an incognito chat, since it will not be saved in the chat history or kept in Claude's memory",
+        "Paste the full notes into the family's Project, since only you and your assistant have access to that Project",
+        "Paste the notes without the names, since the debts and the diagnosis cannot be linked to the family without them"
+      ],
+      "explanation": "Comparing a situation with published studies needs its general features, not the family's private details. Data that isn't needed shouldn't be used, whatever the access or storage settings. Incognito affects what is saved, not what is shared. Debts and a diagnosis together can still point to a family."
+    },
+    {
+      "role": "Customer insights manager",
+      "objective": "3.1",
+      "question": "You have 80 interview transcripts without names, survey results from 5,000 customers and a question from the sofa team: “Why do people return sofas, and how do our return rates compare with those of the industry?” The team wants to filter the results by price group during its meeting. It will ask the same question again every season. Which approach fits best?",
+      "correct": [
+        "Code for the survey and coded transcripts, research for industry rates, an Artifact for filtering and a Project for next season"
+      ],
+      "wrong": [
+        "Research for all the material, since it can combine interviews, survey data and industry figures into one cited report",
+        "A Project with all the transcripts and survey results, where the team can ask Claude its own questions in the meeting",
+        "Code for the survey, the transcripts and the industry rates, with the results presented as a slide for each price group"
+      ],
+      "explanation": "Four needs call for four matching capabilities: exact analysis, public benchmarks, live filtering and reuse. Research doesn't replace calculation on your own data. Open questions over raw files can give different answers each time, and fixed slides can't be filtered."
+    },
+    {
+      "role": "Customer insights manager",
+      "objective": "4.1",
+      "question": "The head of product asks for “a plan based on customer insight” to reduce sofa returns. You have cited research on the industry and a code-based analysis which shows that 46% of returns mention seat firmness. You ask Claude for the plan. It proposes seven measures, including better packaging, which neither source mentions as a problem. The head of product likes the packaging idea and asks you to finalize the plan. What should you do?",
+      "correct": [
+        "Link each measure to the evidence, remove or mark the ones without any, and put the firmness measures first"
+      ],
+      "wrong": [
+        "Finalize the plan with all seven measures, since the head of product has the authority to choose among them",
+        "Ask Claude to find evidence for the packaging measure, so that each of the seven is supported by a source",
+        "Remove packaging and finalize the other six measures, since it is the only one that the sources do not mention"
+      ],
+      "explanation": "A plan “based on customer insight” has to show which insight supports each measure. Searching for evidence to defend an idea that someone likes reverses the logic. Removing packaging alone assumes that the other six are supported, and nobody has checked that yet."
+    },
+    {
+      "role": "Customer insights manager",
+      "objective": "6.1",
+      "question": "The retailer's managers want three new uses of Claude. The first writes product descriptions from the specifications. The second reads open survey answers and groups them by topic. The third creates 300 “typical customer” reviews for the website's new sofa page, based on real survey answers, with invented names and star ratings. The marketing lead says that the reviews are fair, because they reflect what customers really said. How should you classify the third use?",
+      "correct": [
+        "Inappropriate: readers would take invented reviews for real ones, whatever the survey says"
+      ],
+      "wrong": [
+        "Appropriate with safeguards: each review must be matched to a real survey answer before it is published",
+        "Appropriate with safeguards: the page must say that Claude helped to write some of its content",
+        "Inappropriate: survey answers were collected for research, so they may never be used in marketing"
+      ],
+      "explanation": "The problem is deception. Reviews by people who don't exist are presented as genuine. Basing them on real answers or adding a general AI notice doesn't change what readers would believe. The absolute ban on using survey answers isn't a rule given here, and it misses the real reason."
+    }
+  ]
+}

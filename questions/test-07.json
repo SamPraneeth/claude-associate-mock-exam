@@ -1,0 +1,223 @@
+{
+  "roles": [
+    {
+      "title": "School district program manager",
+      "context": "You coordinate reading programs in 38 schools. You use Claude to study results, write guides for teachers and report to the school board. Student data is protected by law and may be used with Claude only in de-identified form. Decisions about individual students belong to teachers and parents."
+    },
+    {
+      "title": "Business development manager",
+      "context": "You write bids for an engineering firm. Each bid runs to about 80 pages and has a fixed deadline. You use a Claude Project with past bids, staff profiles and a Skill that applies the bid format. A wrong claim in a bid can lead to exclusion. The technical director signs each bid."
+    },
+    {
+      "title": "Customer success manager",
+      "context": "You look after 60 business customers of a payroll service. You use Claude to prepare reviews, study usage data and draft emails. Gmail and Drive are connected. Customers' payroll files are restricted and may not be used with AI tools. Usage statistics may be used."
+    },
+    {
+      "title": "Change management lead",
+      "context": "You are introducing Claude to 3,000 employees at an insurance group. You plan training, collect feedback and advise on policy. Some departments are enthusiastic, others are doubtful, and the executive board expects a progress report each month."
+    },
+    {
+      "title": "Travel editor",
+      "context": "You edit guides for a travel publisher. Your freelancers research and draft with Claude. Readers rely on opening hours, prices and safety advice. The publisher corrects errors in public, and each guide names its responsible editor, which is you."
+    }
+  ],
+  "questions": [
+    {
+      "role": "School district program manager",
+      "objective": "1.2",
+      "question": "The school board wants a report on three years of reading results: what changed, where and what to do next. You have de-identified results from 38 schools, notes from visits and the program budget. Last year you asked for everything in one prompt. The report read well, but it compared schools that had used different tests. The error was found during the board meeting. Which plan best prevents that kind of error this year?",
+      "correct": [
+        "First settle which results are comparable, then analyze with code, check the findings with two principals, then write"
+      ],
+      "wrong": [
+        "Ask for the complete report again, but tell Claude in the prompt to compare only those schools that used the same test",
+        "Write the recommendations first, then analyze the results for the schools that those recommendations concern",
+        "Ask for the report one school at a time, then have Claude combine the 38 sections into an overall conclusion"
+      ],
+      "explanation": "The error came from an unexamined assumption at the start, so comparability has to be settled and checked before any analysis. One added instruction guards against last year's mistake but leaves no point at which a new one would be noticed. Combining 38 sections would compare the schools without any common basis."
+    },
+    {
+      "role": "School district program manager",
+      "objective": "2.2",
+      "question": "Claude analyzes the results with code and reports: “Schools that used the new program for two years improved by 9 points, compared with 3 points elsewhere. The program tripled reading progress.” You confirm both numbers. You also know that schools volunteered for the program, and that most of them had hired an extra reading teacher in the same year. The superintendent wants to put “tripled reading progress” in a press release. What should you advise?",
+      "correct": [
+        "Report the 9 and 3 points, say that volunteer schools also gained staff, and don't credit the program alone"
+      ],
+      "wrong": [
+        "Approve the sentence, since both numbers are confirmed and 9 points are exactly three times as many as 3 points",
+        "Change “tripled” to “strongly improved,” which avoids a precise claim about the size of the effect",
+        "Leave out the comparison, since the schools differ in too many ways for the figures to be of any use"
+      ],
+      "explanation": "The arithmetic is right, but the cause is not established. Volunteering and extra teachers could explain part or all of the gap. A vaguer verb still credits the program. Giving the figures with their limits is honest and useful, and hiding them isn't necessary."
+    },
+    {
+      "role": "School district program manager",
+      "objective": "6.1",
+      "question": "Principals suggest four uses of Claude. One: create practice texts at different reading levels, which teachers check. Two: summarize research on reading for staff. Three: use each student's results to decide who must repeat a grade, with a letter to parents produced automatically. Four: suggest activities for a group of students that a teacher describes without names. Which response is best?",
+      "correct": [
+        "Support one, two and four; reject three, since a decision about a child's future belongs to teachers and parents"
+      ],
+      "wrong": [
+        "Support all four, provided that the letters in three explain that parents may ask the school for a review",
+        "Support one and two; reject three and four, since both of them involve judgments about real students",
+        "Support all four, provided that the student results used in three are fully de-identified before Claude sees them"
+      ],
+      "explanation": "The third use hands a life-changing decision to a system and only informs the family afterward. A right to ask for a review doesn't fix that, and de-identified results can't be the basis for a decision about one particular child. In the fourth, a teacher describes a need and keeps the judgment."
+    },
+    {
+      "role": "Business development manager",
+      "objective": "5.2",
+      "question": "Your Project contains 45 past bids. Claude's drafts are good, but they sometimes name engineers who have left the firm, quote old insurance limits and describe a project as “ongoing” that ended in 2023. Staff profiles and insurance certificates are kept up to date in a Drive folder that the office manager maintains. You value the past bids for the way they describe methods. What is the best way to organize the knowledge?",
+      "correct": [
+        "Read profiles and certificates from the Drive folder, and keep only a few past bids, reduced to their method sections"
+      ],
+      "wrong": [
+        "Read profiles and certificates from the Drive folder, and keep all 45 bids, since they show how to describe methods",
+        "Keep all 45 bids, and have Claude compare names and limits with the most recent bid before it uses them",
+        "Remove all of the past bids, and have the engineers write the method sections again for each new bid"
+      ],
+      "explanation": "The bids mix something durable, the methods, with facts that expire. Take the facts from the maintained source and keep only the useful part of the bids. Adding the Drive folder while all 45 bids remain leaves the old names in competition with the new ones. The most recent bid can be out of date too."
+    },
+    {
+      "role": "Business development manager",
+      "objective": "2.3",
+      "question": "The bid is due at noon tomorrow. Claude has helped with all the sections. The technical director has two hours tonight. You can ask him to concentrate on one of these: the company history, which appears in every bid; the design of the cover letter; a statement that your bridge design “meets load class LM3,” which Claude wrote from an engineer's short note; or the list of appendices. He says that he trusts the team and could simply sign. What should you ask him to do?",
+      "correct": [
+        "Check the load class statement with the engineer and the calculations before he signs the bid"
+      ],
+      "wrong": [
+        "Read the whole bid quickly, so that he has seen every section at least once before he signs it",
+        "Check the company history, since it appears in every bid and an error there would be repeated most often",
+        "Sign the bid now, since the engineer's note confirms the load class and the team has read every section"
+      ],
+      "explanation": "One sentence carries a technical commitment that could lead to exclusion or worse, and it rests on a short note that Claude expanded. That is where the expert's two hours belong. A quick read of 80 pages spreads the same time too thinly to catch it. A signature is accountability, not a formality."
+    },
+    {
+      "role": "Business development manager",
+      "objective": "5.3",
+      "question": "Four bid writers share the Project. The instructions say “write in our usual style.” The results differ: some writers get British spelling and others American, some sections use “we” and others “the firm,” and unsupported words such as “world-leading” keep appearing. The writers say that they each describe the “usual style” in their prompts in their own way. Bids differ in client, sector and length. Which two changes to the instructions would help the most?",
+      "correct": [
+        "Define the style in checkable terms, such as American spelling, “we” for the firm and no claim without evidence",
+        "Tell Claude to ask for the client, the sector and the length whenever a request does not include them"
+      ],
+      "wrong": [
+        "Add the client, the sector and the length of the current bid, and change them each time a new bid begins",
+        "Ask Claude to study the 45 past bids and to work out for itself what the firm's usual style has been",
+        "Tell the writers to agree on one way of describing the usual style, and to use it in each of their prompts"
+      ],
+      "explanation": "Standing instructions should hold what is always true, in terms that leave no room for interpretation, and should say what to do when a needed detail is missing. The details of one bid belong in the request. Past bids written in mixed styles can't teach a consistent one."
+    },
+    {
+      "role": "Customer success manager",
+      "objective": "6.2",
+      "question": "A customer emails you a payroll export and asks why one department's overtime looks wrong. Gmail is connected to Claude. You would like Claude to find the error, and the customer is in a hurry. A colleague says, “The file is already in your inbox, and Claude can read your inbox, so it makes no difference.” You could also ask the customer for the overtime rules and describe the problem in general terms. What should you do?",
+      "correct": [
+        "Keep the file away from Claude, ask it about the overtime rules in general terms and check the file yourself"
+      ],
+      "wrong": [
+        "Let Claude read the email, since the connector already has access to it and nothing new would be shared",
+        "Download the file, remove the employees' names and upload it, since it then no longer counts as payroll data",
+        "Ask the customer for permission to use the file with Claude, since the data belongs to the customer"
+      ],
+      "explanation": "Payroll files are restricted, and being technically reachable doesn't make their use permitted. Removing names leaves payroll data that is still restricted. A customer's permission doesn't override your own company's policy. General rules, without the file, give you most of the help that you need."
+    },
+    {
+      "role": "Customer success manager",
+      "objective": "3.3",
+      "question": "You prepare quarterly reviews for 60 customers in general chats. Claude's memory has started to mix them up: it suggested to one customer a feature that another had asked for. You also have a long chat for your largest customer, Orbis, which has run for four months. It works well, but it is slow, and you must often repeat the agreed goals. You will hand Orbis over to a colleague in January. What is the best plan?",
+      "correct": [
+        "Set up Projects for the customers, save a checked summary of Orbis in its Project and correct the mixed-up memory"
+      ],
+      "wrong": [
+        "Set up Projects for the customers, and give your colleague the link to the long Orbis chat when she takes over",
+        "Keep the general chats, turn memory off to prevent mix-ups, and paste in a summary at the start of each review",
+        "Keep the general chats, since memory improves as Claude learns more about each customer, and correct its mistakes"
+      ],
+      "explanation": "The mix-up comes from many customers sharing one context, and the handover needs the agreed decisions in a form that someone else can use. Projects and a checked summary solve both, and the wrong memories still need correcting. A four-month chat is a poor handover document."
+    },
+    {
+      "role": "Customer success manager",
+      "objective": "2.4",
+      "question": "Claude has studied a year of usage statistics for a customer and written six pages with 12 findings. You have a 30-minute video call with the customer's payroll manager, who is always short of time, and her finance director, who wants to know whether to renew. Three of the findings concern money that they could save. Two are faults on your side. You want the meeting to end with a decision. What should you bring?",
+      "correct": [
+        "One page that opens with the savings and the faults, with your proposal and the question of renewal at the end"
+      ],
+      "wrong": [
+        "The six pages, sent the day before, so that both of them can choose which findings they want to discuss",
+        "One page with the three savings and the renewal question, keeping the two faults for another conversation",
+        "Twelve slides, one for each finding, so that the meeting covers the whole year before the renewal question"
+      ],
+      "explanation": "Adapting means selecting what these two people need in order to decide in 30 minutes. It doesn't mean hiding what is unfavorable to you, since your own faults matter to a renewal. The six pages and the twelve slides leave the selecting to people who have no time for it."
+    },
+    {
+      "role": "Change management lead",
+      "objective": "4.4",
+      "question": "After three months, the figures for the board are these: 1,900 of 3,000 employees have used Claude at least once, 640 use it weekly, and people report saving “about two hours a week” in a survey that 210 of them answered. One department stopped using it after an error in a customer letter. The board's chair wants a single sentence for the annual report. Which sentence is the most accurate?",
+      "correct": [
+        "“About one in five employees now uses Claude weekly. Early users report time savings, and people still check its work.”"
+      ],
+      "wrong": [
+        "“Nearly two-thirds of our employees work with Claude, and each of them saves about two hours every week.”",
+        "“Claude saves our company around 3,800 hours every week, and quality is assured by our trained employees.”",
+        "“Claude has been tested in our company, but errors in customer letters show that it is not yet ready for regular use.”"
+      ],
+      "explanation": "640 of 3,000 is about 21%. The sentence reports real use, presents the savings as what early users say and mentions the remaining oversight. Applying the answers of 210 people to all 1,900 who tried it once inflates the result. One error doesn't cancel the benefits that others found."
+    },
+    {
+      "role": "Change management lead",
+      "objective": "6.3",
+      "question": "You compare how Claude is used with the AI policy. Finding one: in claims, staff paste customer names into prompts. The policy clearly forbids this, and the claims department joined the program late and missed the training. Finding two: in marketing, staff ask whether AI-made images need a label. The policy doesn't mention images. A board member suggests one solution for both: a new mandatory course for everyone. What should you recommend?",
+      "correct": [
+        "Train the claims department on the existing rule, and have the policy owner add a rule on images"
+      ],
+      "wrong": [
+        "Run the mandatory course for everyone, and let it cover both customer names and the labeling of images",
+        "Add both topics to the policy in more detail, since clear rules are the basis for any later training",
+        "Train both departments on the existing policy, and let marketing decide for itself how to label images"
+      ],
+      "explanation": "The two findings differ in kind. In claims, the rule exists but people were never taught it, so it's a training gap. In marketing there is no rule, so it's a policy gap. A course can't teach a rule that nobody has written, and more policy text doesn't reach people who missed the training."
+    },
+    {
+      "role": "Change management lead",
+      "objective": "4.2",
+      "question": "The claims department wants to redesign how it handles small water-damage claims. The steps are: check that the form is complete, estimate the cost from photos, decide on payment, write to the customer and handle complaints. Payments up to $500 can be corrected easily. A rejected claim, however, often hits people in a difficult situation. The department wants to “let Claude do everything below $500.” What should you advise?",
+      "correct": [
+        "Claude checks forms, prepares estimates and drafts letters; people decide rejections and handle complaints"
+      ],
+      "wrong": [
+        "Claude does everything below $500, including rejections, since such small amounts can be corrected easily",
+        "Claude checks forms and drafts letters; people do all the rest, since estimates from photos can be wrong",
+        "Claude does everything below $500 except complaints, since only complaints require empathy and patience"
+      ],
+      "explanation": "The amount is not the only measure. Small payments are reversible, but a rejection affects people in difficulty and needs human judgment and accountability. Estimates can be prepared by Claude, because someone sees them before a claim is rejected. Waiting for complaints would leave wrong rejections uncorrected."
+    },
+    {
+      "role": "Travel editor",
+      "objective": "1.3",
+      "question": "A freelancer sends you a chapter on Lisbon. Her prompt was: “Write a 1,500-word chapter on Lisbon for our guide, lively and useful, for first-time visitors.” The text is lively, but it has no prices, gives the opening hours as “usually 10 to 6,” and recommends places without saying why. She says, “Claude doesn't know the details, so we can't use it for guides.” You have seen other freelancers get good chapters. What is the best diagnosis?",
+      "correct": [
+        "The strategy is wrong: she should research and verify the facts first, then have Claude write from them"
+      ],
+      "wrong": [
+        "The instructions are unclear: she should ask for exact prices, opening hours and reasons for each place",
+        "The model is too weak: she should use the most capable model, which knows more about individual places",
+        "The length is too short: she should allow 3,000 words, so that there is room for all the practical details"
+      ],
+      "explanation": "A guide needs current, checked facts, and this approach asks for the writing before there are any. Demanding exact prices without a source would probably produce invented ones. A more capable model can still be out of date on today's opening hours. The task needs a research step, not a longer text."
+    },
+    {
+      "role": "Travel editor",
+      "objective": "3.2",
+      "question": "Your team has two jobs for Claude. The first is to change the format of 4,000 addresses to the new house style. The second is to decide, from a dozen conflicting sources, how to describe the safety of a hiking route after a landslide. A freelancer used a fast model for both. The addresses are fine. The route text sounds confident but follows only the first source. Your publisher asks whether the whole team should now change to the most capable model. What do you answer?",
+      "correct": [
+        "Keep the fast model for the addresses, use a capable one with more effort for the route, and verify its answer"
+      ],
+      "wrong": [
+        "Change to the most capable model for everything, since readers rely on addresses as well as on safety advice",
+        "Keep the fast model for both, and tell freelancers to run the route question three times and compare the answers",
+        "Use a capable model with more effort for the route, and publish its answer, since it can weigh all the sources"
+      ],
+      "explanation": "The evidence shows that the fast model is enough for simple formatting, but not for weighing conflicting sources. For safety advice, a better model reduces the risk without removing it, so a person still verifies the result. Paying for depth on 4,000 addresses brings nothing that a quick check doesn't."
+    }
+  ]
+}

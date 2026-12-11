@@ -1,0 +1,222 @@
+{
+  "roles": [
+    {
+      "title": "Product marketing lead for medical devices",
+      "context": "You market blood pressure monitors to pharmacies and the public. You use Claude for brochures, training material and market research. Health claims are regulated: each one needs an approved study behind it. The regulatory affairs team approves all public texts."
+    },
+    {
+      "title": "Facilities director at a university",
+      "context": "You manage 70 buildings. You use Claude to study energy data, plan maintenance and write to staff and students. A Project holds technical manuals and contracts. Safety inspections are required by law and must be signed by a qualified engineer."
+    },
+    {
+      "title": "Partnerships manager at a streaming service",
+      "context": "You negotiate with film studios. You use Claude for research, contract summaries and presentations. You work on up to ten negotiations at once. The terms offered to one studio must never reach another. Lawyers approve all contract wording."
+    },
+    {
+      "title": "Head of a customer contact center",
+      "context": "You lead 200 employees at an energy supplier. Claude drafts email replies, which employees check and send. You report on quality each month. Some customers are behind with their payments and at risk of being cut off. A special team looks after them."
+    },
+    {
+      "title": "Data protection coordinator",
+      "context": "You advise the departments of a housing company with 30,000 tenants on privacy. You don't decide on projects yourself, but your assessment is required. The company has approved Claude for internal use. Tenants' financial and health information is classified as restricted and may not be used with it."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Product marketing lead for medical devices",
+      "objective": "2.2",
+      "question": "Claude drafts a brochure from three approved studies. One sentence reads: “Clinically proven to reduce the risk of stroke.” You read the studies. All three show that the monitor measures accurately. One mentions in its introduction that controlling blood pressure reduces the risk of stroke, with a reference to another publication. Your sales team is delighted with the sentence, and a competitor uses a similar one. What should you conclude?",
+      "correct": [
+        "The studies support accurate measurement, not a lower risk of stroke, so the claim must be changed to match them"
+      ],
+      "wrong": [
+        "The claim is supported, since one of the approved studies mentions the link between high blood pressure and stroke",
+        "The claim needs softer wording, such as “may help to reduce the risk of stroke,” since the link is indirect",
+        "The claim can stay if regulatory affairs finds that the competitor's similar sentence has been approved"
+      ],
+      "explanation": "The studies tested the device's accuracy. A remark in an introduction about something else isn't evidence that the monitor prevents strokes. “May help” still makes a health claim without a study behind it. What a competitor does shows neither that its claim is supported nor that yours is."
+    },
+    {
+      "role": "Product marketing lead for medical devices",
+      "objective": "1.2",
+      "question": "You have to produce a training package for pharmacists: a 20-minute presentation, a one-page quick guide and ten test questions. All three must contain the same approved facts. Last time, you created them in three chats. The guide and the test gave different limits for high blood pressure. Regulatory affairs needs three days for an approval and can do two rounds at most. What is the best sequence?",
+      "correct": [
+        "Create one list of facts, have it approved, derive all three pieces from it, and have the finished package approved"
+      ],
+      "wrong": [
+        "Create the three pieces in one chat instead of three, then send the finished package for its two rounds of approval",
+        "Create the presentation, have it approved, then derive the guide and the test from it without another approval",
+        "Create the three pieces at the same time, have Claude compare them for differences, then send them for approval"
+      ],
+      "explanation": "One approved set of facts gives all three pieces the same basis, and the two approval rounds are used where they matter most: on the source and on the result. A single chat makes contradictions less likely but not impossible. All public texts need approval, so the guide and the test can't skip it."
+    },
+    {
+      "role": "Product marketing lead for medical devices",
+      "objective": "5.4",
+      "question": "Since the beginning of the month, drafts from your Project have shown three changes. Texts call the product by its new name, as intended. They cite a study that regulatory affairs withdrew on the 3rd. They also end with a legal notice that is one sentence shorter than before. On the 2nd, you updated the instructions with the new name. On the 4th, a colleague updated the Skill that adds the legal notice, with regulatory approval. The study is still in the files. What needs to be fixed?",
+      "correct": [
+        "Only the study: remove it from the files; the name and the shorter notice are the results of intended changes"
+      ],
+      "wrong": [
+        "The study and the notice: remove the file, and restore the earlier Skill, since the notice has lost a sentence",
+        "The study, the notice and the instructions: go back to last month's setup, then repeat the name change carefully",
+        "Only the notice: a withdrawn study does no harm in the files as long as the instructions don't mention it"
+      ],
+      "explanation": "Not every change is a fault. Compare each symptom with what was intended: the name and the notice were changed on purpose and with approval. Only the withdrawn study is wrong, and it is in the files where Claude can use it. Rolling everything back would undo two correct updates."
+    },
+    {
+      "role": "Facilities director at a university",
+      "objective": "2.3",
+      "question": "Claude has prepared four documents: an email to students about new bicycle racks, a list of 600 light bulbs to order, an inspection report stating that the fire doors in the chemistry building “meet requirements,” and a draft agenda. The report was written from an engineer's measurements, and the engineer is on vacation. His deputy, who is also qualified, is in the building. The inspection deadline is today. What should you do about the report?",
+      "correct": [
+        "Have the deputy check the measurements and the conclusion, and sign only if she agrees with both"
+      ],
+      "wrong": [
+        "Sign it yourself, since the measurements were taken by the engineer and Claude only put them into words",
+        "Submit it without a signature today, and send the signed version when the engineer returns from vacation",
+        "Have the deputy sign it today, and ask the engineer to check the conclusion when he returns from vacation"
+      ],
+      "explanation": "The report is a legal statement about safety, so a qualified person must really judge it before signing. “Meets requirements” is a conclusion, not just a way of wording the measurements. The deadline can be met, since someone qualified is available. A signature first and a check later reverses the order."
+    },
+    {
+      "role": "Facilities director at a university",
+      "objective": "3.2",
+      "question": "You plan to use Claude for two tasks. Task one: label 50,000 repair requests with one of eight categories. A technician reads each request anyway before starting work. Task two: plan the order in which 70 buildings are renovated, with limits on money, exams, heritage rules and the availability of companies. A test of task one on 400 requests shows 95% correct labels with a fast model and 96% with the most capable one, which takes six times as long. What do you choose?",
+      "correct": [
+        "The fast model for the labels, and the most capable one with higher effort for the renovation plan"
+      ],
+      "wrong": [
+        "The most capable model for both, since 1% of 50,000 requests still means 500 more wrong labels",
+        "The fast model for both, since the test shows that the difference between the two models is small",
+        "The most capable model for the labels, since it did better in the test, and the fast one for a first draft of the plan"
+      ],
+      "explanation": "For the labels, the gap is small and each request is read by a technician, so a wrong label costs little. The 500 errors sound like a lot but would be caught. The test says nothing about the plan, which is a different kind of task with many interacting limits. There, depth is worth the wait."
+    },
+    {
+      "role": "Facilities director at a university",
+      "objective": "4.3",
+      "question": "Each month, you write to the users of about ten buildings about planned work. You collect the dates from a calendar, look up the contacts in a Drive list and write each email in a new chat. Last month, one building received the dates of another. The emails should sound the same, name the right contact and be checked before they are sent. Your deputy does the job when you are away. What is the best new process?",
+      "correct": [
+        "Dates and contacts come through connectors, a Skill drafts each email in a set form, and a person checks it and sends it"
+      ],
+      "wrong": [
+        "One chat is used for all ten buildings, so that Claude can compare the dates and notice when two have been mixed up",
+        "Dates and contacts are copied into one table each month, and Claude writes ten emails from it in a single answer",
+        "Dates and contacts come through connectors, a Skill drafts each email, and Claude sends them at the start of the month"
+      ],
+      "explanation": "The mix-up came from copying by hand, so take the data from its source, fix the form and keep the human check. Anyone can then run the process. Copying everything into a table keeps the step where errors arise. Sending without a check drops a stated requirement."
+    },
+    {
+      "role": "Partnerships manager at a streaming service",
+      "objective": "5.1",
+      "question": "You have ten negotiations in one Project, because you always use the same steps: research, comparison of offers, presentation. Yesterday, a draft for Studio North contained the sentence “as we offered Studio Lumen, 12%.” You caught it in time. Your manager asks you to “set it up so that this can't happen.” The steps and the presentation format should remain the same for all the studios. Public market data is used in all ten negotiations. Which setup comes closest to what she wants?",
+      "correct": [
+        "One Project for each studio, shared Skills for the steps and the format, and the market data available in each"
+      ],
+      "wrong": [
+        "One Project with one chat for each studio, and an instruction that forbids naming any other studio in a draft",
+        "One Project for each group of studios of a similar size, since their terms are comparable and errors would do less harm",
+        "One Project for each studio, with the offers to all studios in a shared file, so that Claude can avoid repeating them"
+      ],
+      "explanation": "Only separation keeps one studio's terms out of another's drafts. An instruction in a shared Project relies on Claude following it perfectly each time. A shared file of all the offers would bring the confidential terms back into every Project. What may be shared is the procedure and the public data."
+    },
+    {
+      "role": "Partnerships manager at a streaming service",
+      "objective": "3.3",
+      "question": "You come back to the negotiation with Studio Lumen after a break of two months. There is a long chat with the history. Since then, three things have changed: the studio has a new negotiator, your price limit is different, and a film has been withdrawn. Claude's answers in the old chat still assume the earlier situation. The negotiation starts again tomorrow and will last about six weeks. What is the best way to start?",
+      "correct": [
+        "Write a short status with the three changes, save it in the studio's Project and work in new chats from there"
+      ],
+      "wrong": [
+        "Continue in the old chat and mention each of the changes when it becomes relevant, so that the history isn't lost",
+        "Start a new chat without any history, since too much has changed for the earlier discussions to be useful",
+        "Ask Claude to summarize the old chat, save the summary in the Project unchanged, and start new chats from there"
+      ],
+      "explanation": "The history is partly valid and partly outdated. A current status, written or checked by you, keeps what matters and corrects what has changed, and the Project makes it last for six weeks. An unchanged summary of the old chat would store the three outdated facts as if they were still true."
+    },
+    {
+      "role": "Partnerships manager at a streaming service",
+      "objective": "1.3",
+      "question": "You ask Claude to summarize a 60-page contract “with a focus on risks.” The summary lists risks for the studio, for viewers and for your company, all mixed together. You reply, “Only the important risks.” It now lists the five that sound the most dramatic, including an earthquake clause. What you need is simple: which clauses could cost your company money in the next two years. What is the weakness in your prompts, and how do you fix it?",
+      "correct": [
+        "They never said whose risks or what kind: ask for clauses that could cost your company money within two years"
+      ],
+      "wrong": [
+        "They asked for too much at once: ask for the risks of ten pages at a time, then have all six of the lists combined",
+        "They didn't give Claude a role: ask it to act as a lawyer for media contracts who looks for important risks",
+        "They allowed too many results: ask for the three most important risks, so that Claude has to set priorities"
+      ],
+      "explanation": "“Risks” and “important” both leave open for whom and by what measure, so Claude chose its own. You know the measure: your company, money, two years. Smaller portions, a role or a shorter list change how much you get and how it sounds, but not what “important” means."
+    },
+    {
+      "role": "Head of a customer contact center",
+      "objective": "4.4",
+      "question": "The board wants to know what Claude has achieved in the contact center. Employees now answer 48 emails a day instead of 35. Complaints about wrong answers have stayed at 2%. Employees change about one draft in three. The special team for customers at risk doesn't use Claude. A board member concludes, “So we could let Claude answer by itself and use the employees elsewhere.” What is the best reply?",
+      "correct": [
+        "“The gain comes from drafts plus human checks. One draft in three is changed, so unchecked replies would be worse.”"
+      ],
+      "wrong": [
+        "“Complaints have stayed at 2%, so Claude could answer by itself, except in the cases that involve customers at risk.”",
+        "“Claude could answer by itself soon, since it learns from each change that our employees make to its drafts.”",
+        "“Claude makes mistakes in one email out of three, so we should think carefully about whether to keep it.”"
+      ],
+      "explanation": "The 2% describes the combined result after employees have corrected a third of the drafts. It says nothing about Claude working alone. The opposite conclusion is wrong as well, because a changed draft isn't necessarily a mistake, and productivity rose by more than a third. Nothing here shows that drafts improve by themselves."
+    },
+    {
+      "role": "Head of a customer contact center",
+      "objective": "2.1",
+      "question": "A customer writes: “I lost my job. I can't pay the $340 by Friday. Please don't cut off the power, my son needs a breathing machine at night.” Claude's draft is polite, correct and complete according to the standard rules: it explains the due date, the late fee and how to pay in installments. The employee who checks it finds no factual error. She has 20 more emails to answer. How should the draft be judged?",
+      "correct": [
+        "Not suitable: the facts are right, but this case must go to the special team at once, with a personal reply"
+      ],
+      "wrong": [
+        "Suitable: it is correct and polite, and the installments that it offers solve the customer's main problem",
+        "Suitable after a small change: one sentence of sympathy at the beginning would make the tone right",
+        "Not suitable: the late fee should be left out, since mentioning it could upset a customer in this situation"
+      ],
+      "explanation": "The draft treats an emergency as a payment question. A medical device and a possible power cut make this a case for the special team, whatever the standard rules say. Correct facts and a kinder sentence don't change the fact that the real need, keeping the power on, goes unanswered."
+    },
+    {
+      "role": "Data protection coordinator",
+      "objective": "6.2",
+      "question": "The rent department wants Claude to find out why tenants fall behind with payments. It offers you a table with tenant number, building, amount owed, a note field and the date of the last payment. The notes contain sentences such as “wife seriously ill” and “waiting for unemployment benefit.” The department says that tenant numbers are not names, so the table is anonymous. What is your assessment?",
+      "correct": [
+        "Not permitted in this form: it holds restricted data, and the numbers lead to people; offer totals by building instead"
+      ],
+      "wrong": [
+        "Permitted, since the table has no names and the company has approved Claude for internal use by any of its departments",
+        "Permitted once the tenant numbers have been deleted, since nobody could then tell whom the rows are about",
+        "Not permitted in any form, since the reasons for late payments always concern the private lives of tenants"
+      ],
+      "explanation": "A number that the company can look up still identifies a person, and both the debts and the notes are restricted whether or not a number is attached. Totals by building let the department look for patterns without data on individuals. A complete ban goes further than the policy requires."
+    },
+    {
+      "role": "Data protection coordinator",
+      "objective": "6.1",
+      "question": "The letting department suggests three uses. A: Claude writes descriptions of vacant apartments from a list of features. B: Claude sorts repair requests by urgency, and a technician confirms the order. C: Claude ranks applicants for an apartment by how “reliable” they seem in their cover letters, and the top three are invited to a viewing. The department sees C as harmless, because an employee makes the final choice among the three. What should you write in your assessment?",
+      "correct": [
+        "A and B are appropriate with checks; C is not, since it shuts out applicants on a vague and possibly biased basis"
+      ],
+      "wrong": [
+        "A, B and C are appropriate with checks, since in each of the three cases an employee confirms the final result at the end",
+        "A is appropriate; B and C are not, since both of them rank people's needs without sufficient human control",
+        "A and B are appropriate with checks; C is too, if the applicants' names are removed from the cover letters"
+      ],
+      "explanation": "In C, the real decision is made before the employee sees anyone, since everybody outside the top three is already out. “Seems reliable” in a letter invites bias by language and background, even without names. In B, a technician confirms the order of all the requests, and nobody is excluded."
+    },
+    {
+      "role": "Data protection coordinator",
+      "objective": "6.3",
+      "question": "In a check of 40 chats that employees volunteered, you find these points. In 12, tenants' names were entered, although the task didn't need them. The policy says “use as little personal data as possible” and gives no examples. All the employees had attended the training, and in interviews they say that they thought names were fine, since Claude is approved. In two chats, an employee entered health information, knowing that it was banned, “because it was urgent.” What do you recommend?",
+      "correct": [
+        "Add clear examples to the policy and train on them, and handle the two knowing violations separately as incidents"
+      ],
+      "wrong": [
+        "Repeat the training for all employees, since both findings show that people did not understand the policy",
+        "Add clear examples to the policy, and treat all 14 chats as violations, since the policy applied to each of them",
+        "Block Claude for employees who entered names or health information until they have passed a test on the policy"
+      ],
+      "explanation": "The two findings have different causes. Trained people misread a vague rule in good faith, so the rule needs examples, and the training must follow. The other two knew the rule and broke it, so that is a matter for the incident process. One measure for all 14 would be unfair to some and too weak for others."
+    }
+  ]
+}

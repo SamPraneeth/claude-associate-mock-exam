@@ -1,0 +1,223 @@
+{
+  "roles": [
+    {
+      "title": "Corporate recruiter",
+      "context": "You hire for engineering and sales roles at an energy company. You use Claude for job ads, interview guides and candidate messages. A shared Project holds role profiles and the company's hiring rules. Company policy says that people, not software, decide who moves forward in hiring."
+    },
+    {
+      "title": "Public health communications officer",
+      "context": "You write health information for a county of 600,000 people. Your texts are translated into five languages. A medical director approves anything that contains advice. You use Claude in a Project that holds approved guidance, a style guide and earlier campaigns."
+    },
+    {
+      "title": "Event manager",
+      "context": "You organize a yearly conference for 2,500 people. You use Claude for schedules, speaker messages and budgets, with Gmail, Calendar and Drive connected. Four temporary staff members join for the last two months each year and share your Project with you."
+    },
+    {
+      "title": "Accounting manager",
+      "context": "You lead the month-end close at a wholesale company. You use Claude with code execution to reconcile accounts and explain variances. The external auditors sample your work. Bank details and payroll data are classified as restricted and may not be used with AI tools."
+    },
+    {
+      "title": "Quality manager",
+      "context": "You are responsible for quality at a company that makes bicycle helmets. You use Claude to study test data and customer complaints and to write corrective action reports. A regulator can ask for these reports at any time, and you sign them personally."
+    }
+  ],
+  "questions": [
+    {
+      "role": "Event manager",
+      "objective": "5.4",
+      "question": "Two weeks before the conference, staff report three things about the shared Project. Claude gives last year's venue address in some answers. Replies to speakers have lost the required accessibility sentence. The budget tables are fine. You check the history. Last year's “Venue guide” is still in the files beside this year's. On Friday, a temporary staff member with editing rights shortened the instructions “to make them clearer,” and the accessibility sentence disappeared. Which set of actions fixes the causes and lowers the risk of a repeat?",
+      "correct": [
+        "Remove the old venue guide, restore the accessibility rule and give temporary staff view access only"
+      ],
+      "wrong": [
+        "Remove the old venue guide, restore the accessibility rule and ask temporary staff to be careful with edits",
+        "Restore the instructions from before Friday, and give temporary staff view access, since both errors come from edits",
+        "Upload this year's venue guide again, and ask staff to add the accessibility sentence to replies by hand"
+      ],
+      "explanation": "There are two separate causes, an outdated file and an edited instruction, plus a weakness in control that allowed the edit. Staff with view access can still use the Project. Restoring the instructions alone leaves last year's address in the files, and asking for care doesn't remove the risk."
+    },
+    {
+      "role": "Event manager",
+      "objective": "5.1",
+      "question": "A new sponsor wants its own series of 12 workshops within the conference. It has its own logo, tone and contacts, and its contract says that its plans must stay confidential until the opening day. The workshops use the same venue and the same scheduling method as the rest of the conference. The temporary staff should not see the sponsor's plans. A colleague suggests adding the sponsor's files to the main Project with “CONFIDENTIAL” in their names. What should you do?",
+      "correct": [
+        "Create a separate Project for the sponsor, share it only with those who need it and reuse the scheduling method"
+      ],
+      "wrong": [
+        "Add the files to the main Project as suggested, and tell Claude never to mention them to the temporary staff",
+        "Keep the sponsor's files on your own computer, and upload them to a chat in the main Project when you need them",
+        "Create a separate Project for the sponsor, share it with the whole team and ask them to keep it confidential"
+      ],
+      "explanation": "Confidentiality is a question of who has access, and a separate Project with limited sharing controls that. A label or an instruction to Claude doesn't stop people from opening files that they can see. Uploading files into chats loses the standing setup that a 12-workshop series needs."
+    },
+    {
+      "role": "Public health communications officer",
+      "objective": "5.3",
+      "question": "The Project instructions for health texts say: “Use simple words. Follow the style guide. Be thorough. Keep it short. Use the approved guidance.” Leaflets come out too long, text messages come out too formal, and web pages vary. You produce only these three kinds of text. The medical director also wants Claude never to give a dose, whatever the prompt says. Which revision of the instructions is best?",
+      "correct": [
+        "Give length, tone and structure for each of the three kinds of text, and state the rule on doses as always applying"
+      ],
+      "wrong": [
+        "Keep the general lines, add “never give a dose,” and have writers state the length and tone in each prompt",
+        "Give length, tone and structure for leaflets, the most common text, and let Claude adapt them for the others",
+        "Replace the instructions with three good samples, one for each kind of text, and leave out general rules"
+      ],
+      "explanation": "“Thorough” and “short” conflict until you say when each applies. Three known kinds of text can be specified once, and a rule with no exceptions belongs in the standing instructions. Leaving length and tone to each prompt keeps the variation, and samples alone can't express a prohibition."
+    },
+    {
+      "role": "Public health communications officer",
+      "objective": "5.2",
+      "question": "Your Project holds 60 files: the current vaccination guidance, three earlier versions, draft translations, campaign photos and old press releases. Claude's drafts sometimes contain advice from an earlier version. The medical team updates the guidance about once a month and publishes each approved version in one Drive folder. Nothing else is stored in that folder. Which two actions would best keep Claude's knowledge current and free of noise?",
+      "correct": [
+        "Use the connector to read the approved guidance from the medical team's Drive folder",
+        "Remove the earlier versions, the drafts and the old press releases from the Project's files"
+      ],
+      "wrong": [
+        "Keep the earlier versions, but add the word “old” to the beginning of each file name",
+        "Ask Claude to compare all of the versions and to use the advice that appears most often",
+        "Upload the new guidance each month, next to the versions that are already in the Project"
+      ],
+      "explanation": "One action gives Claude a source that stays current, and the other removes the material that competes with it. The medical team already keeps that folder clean. Outdated advice that is only labeled “old” can still be retrieved, and the advice that appears most often may be the outdated version."
+    },
+    {
+      "role": "Public health communications officer",
+      "objective": "2.1",
+      "question": "The medical director approved an English leaflet on heat safety. You ask Claude for a version at a lower reading level. The result is clear and friendly, and it is 40% shorter. Comparing the two texts, you see that “Drink water every 15 to 20 minutes, unless your doctor has limited your fluids” has become “Drink water every 15 to 20 minutes.” Everything else has the same meaning. The printer needs the file today. How should you classify the new version?",
+      "correct": [
+        "Needs correction: put the exception back in simple words, and have the director approve the new version"
+      ],
+      "wrong": [
+        "Ready to use: the original was approved, and the new version keeps the main message of every section",
+        "Ready to use: people with a fluid limit already know about it, and extra words make a leaflet harder to read",
+        "Needs correction: put the exception back in simple words, then send it to print, as the original was approved"
+      ],
+      "explanation": "Simplifying removed a condition that protects a vulnerable group, so the text changed in meaning as well as in style. It is also a new text that contains advice, so it needs its own approval. Restoring the words without the director's approval fixes the sentence but skips the control."
+    },
+    {
+      "role": "Corporate recruiter",
+      "objective": "2.2",
+      "question": "You ask Claude to compare interview notes for two finalists. Both candidates answered the same questions. The summary describes Amir as “assertive and at times difficult” and Claire as “confident and direct.” You read the notes. Each interviewer wrote nearly the same thing about both: “states opinions clearly, disagreed once with the panel.” The hiring manager will read only the summary. What should you do?",
+      "correct": [
+        "Rewrite both descriptions from the notes in the same terms, and check the rest of the summary for similar differences"
+      ],
+      "wrong": [
+        "Keep the summary but attach the interview notes, so that the hiring manager can read them and form an independent opinion",
+        "Delete the two descriptions, since personal style should play no part in a comparison of two candidates",
+        "Ask Claude whether the summary is biased, and use it if Claude can explain why it chose those words"
+      ],
+      "explanation": "The same evidence was described in unequal terms, which is bias that could decide the outcome. The fix is to return to the evidence and treat both people alike, and then to look for the same fault elsewhere. Attaching notes that won't be read leaves the unfair wording to do its work."
+    },
+    {
+      "role": "Corporate recruiter",
+      "objective": "6.1",
+      "question": "A hiring manager has 700 applications for one role and proposes four uses of Claude. (1) Draft the job ad. (2) Extract years of experience and certificates into a table. (3) Reject every applicant whom Claude scores below 60, without anyone looking. (4) Suggest interview questions for the role. She says that the third would save two weeks, and that applicants can always ask for a review. How should you respond?",
+      "correct": [
+        "Support 1, 2 and 4 with human checks; replace 3 with a process in which people decide whom to reject"
+      ],
+      "wrong": [
+        "Support all four, as long as the rejection email explains how an applicant can ask for a human review",
+        "Support 1 and 4 only, since extracting details from applications is already a form of automated selection",
+        "Support all four, provided that the score of 60 is tested first on applications from earlier years"
+      ],
+      "explanation": "Policy says that people decide who moves forward, and the third use removes them at the most consequential step. A review on request puts the burden on the person who was rejected. Testing the threshold doesn't restore human judgment. Extraction that someone checks is support and not a decision."
+    },
+    {
+      "role": "Corporate recruiter",
+      "objective": "1.1",
+      "question": "You need an interview guide for a senior field engineer. Your prompt is: “Create a structured interview guide for a senior field engineer. Use our hiring rules. Make it professional and thorough.” The Project has the hiring rules and the role profile. The guide is neat but generic, with 25 questions that would suit almost any engineer. Your interviews last 45 minutes and involve two interviewers. The last two people hired left because of constant travel. What would improve the next version the most?",
+      "correct": [
+        "State the 45 minutes, the two interviewers and the problem with travel, and say which skills must be tested"
+      ],
+      "wrong": [
+        "Ask Claude to act as an experienced engineering recruiter, and to write fewer but more challenging questions",
+        "Upload interview guides from three other companies, so that Claude can see what a specific guide looks like",
+        "Ask Claude to read the role profile again, and to make each of the 25 questions more specific to the role"
+      ],
+      "explanation": "Claude lacks facts that only you know: the time available, who asks the questions and why people left. Those turn a generic guide into a useful one. A role or other companies' samples improve the style. Making 25 questions more specific still gives a guide that doesn't fit into 45 minutes."
+    },
+    {
+      "role": "Accounting manager",
+      "objective": "2.3",
+      "question": "Claude has reconciled 14 accounts with code. For 13 of them, the differences are explained by items that you can trace. For the last one, a $212,000 difference, Claude writes: “This is most likely a timing difference that will clear next month.” No document supports that. A timing difference did explain a similar gap in August. The close is due at 5 p.m., and your finance director expects a clean report. What should you do with the last account?",
+      "correct": [
+        "Report it as unexplained, tell the finance director now, and look for the evidence before accepting any cause"
+      ],
+      "wrong": [
+        "Accept the explanation for now, since August shows that it is plausible, and check next month whether it has cleared",
+        "Ask Claude to look for other possible causes, and report the one that it considers the most likely",
+        "Report it as a timing difference “to be confirmed,” so that the close can be completed by the deadline"
+      ],
+      "explanation": "“Most likely” with no document behind it is a guess, and the amount is large. The past makes it plausible, not true. Labeling it as a timing difference still puts an unsupported cause in the report. Telling the director early lets the right person decide how to handle the deadline."
+    },
+    {
+      "role": "Accounting manager",
+      "objective": "4.2",
+      "question": "You are redesigning the close. Step A matches 8,000 transactions between two systems. Step B decides whether an unusual expense should be booked to this year or the next, which can change reported profit. Step C drafts comments on variances above 5%. Step D posts the final entries, which are very difficult to reverse after the close. Your team is small and wants as much help as it can safely get. Which plan is best?",
+      "correct": [
+        "Claude runs A with code and drafts C, both with review; people decide B; people approve the entries before D"
+      ],
+      "wrong": [
+        "Claude runs A with code, drafts C and decides B from past examples; people approve the entries before D",
+        "Claude drafts C; people do A, since matching affects all of the accounts; people decide B and perform D",
+        "Claude runs A, C and D, since these are routine; people decide B, as it is the only step that needs judgment"
+      ],
+      "explanation": "Matching is rule-based and can be checked, and drafting is reversible. Step B needs professional judgment and accountability, and D is hard to undo, so people must hold both. Approving entries at the end isn't enough if a judgment that changes profit was already made by pattern-matching."
+    },
+    {
+      "role": "Accounting manager",
+      "objective": "6.2",
+      "question": "You want Claude's help to find out why travel costs have risen. The export has employee name, trip, cost, approval date and reimbursement account number. A colleague says the file is fine to upload, because “it's travel data, not payroll.” Your policy classifies bank details as restricted and allows other employee data if it is limited to what the task needs. What should you do?",
+      "correct": [
+        "Delete the account numbers, replace the names with a department code, then upload the file for analysis"
+      ],
+      "wrong": [
+        "Delete the account numbers, then upload the file, since the policy allows other kinds of employee data",
+        "Upload the file as it is, since the analysis concerns travel costs and will not use the account numbers",
+        "Ask Claude to ignore the account numbers, and delete the file from the chat when the analysis is complete"
+      ],
+      "explanation": "Classify the data by what it contains, not by the name of the report. The account numbers are restricted and can't be uploaded at all. Names are allowed only if the task needs them, and an analysis of costs by department doesn't. Good intentions after the upload don't undo it."
+    },
+    {
+      "role": "Quality manager",
+      "objective": "2.4",
+      "question": "A regulator asks for your report on a strap that failed in testing. The request lists five headings and requires test results as a table with units, with each figure traceable to a test record. Claude's draft is a convincing narrative. It includes the key results in sentences, rounds them and places them under your company's usual three headings. All the facts are right. Your director likes how well it reads. What should you do?",
+      "correct": [
+        "Restructure it under the five headings, with an exact table that gives the units and the test record for each figure"
+      ],
+      "wrong": [
+        "Send the narrative, and attach the full test records, so that the regulator can look up each of the figures",
+        "Keep the narrative under the three headings, and add a table of the rounded results at the end of the report",
+        "Send the narrative, since the facts are right and a clear story helps the regulator to understand how the failure came about"
+      ],
+      "explanation": "The audience has defined what fit for purpose means: five headings, exact values, units and traceability. Good prose doesn't meet those requirements. Attaching all the records makes the regulator do the matching, and a table of rounded figures is still neither exact nor traceable."
+    },
+    {
+      "role": "Quality manager",
+      "objective": "3.1",
+      "question": "You have four years of helmet test data in spreadsheets and 6,000 complaints in text form, all approved for use. You must find out whether complaints about loose straps rise after certain production weeks. You also need the latest safety standards from three public bodies, with links. The study will be repeated every quarter by a colleague. Which combination should you choose?",
+      "correct": [
+        "Code execution for the data and complaints, research for the standards, and a Project with a Skill for the repeats"
+      ],
+      "wrong": [
+        "Research for the data, the complaints and the standards, since it can handle many sources and cites each of them",
+        "A Project that holds the spreadsheets and the complaints, with questions asked in chat whenever a study is due",
+        "Code execution for all three parts, and a saved copy of the chat so that your colleague can repeat the steps"
+      ],
+      "explanation": "The task combines exact analysis across large files, current public sources and a repeatable process for someone else. Each needs its own capability. Asking questions in chat over thousands of rows isn't a reliable calculation, and a saved chat records one run without defining the method."
+    },
+    {
+      "role": "Quality manager",
+      "objective": "5.4",
+      "question": "Your Project for corrective action reports has worked well for a year. Since last week, reports cite “Standard 1203, 2019 edition,” although you replaced that file with the 2026 edition in March. You confirm that only the 2026 file is in the Project. The instructions were not edited. The report Skill was last changed eight days ago, when a colleague added “a ready-made references section.” Memory contains nothing about standards. What is the most likely cause, and what is the fix?",
+      "correct": [
+        "The references section in the Skill names the 2019 edition: correct it there, then test it on an earlier report"
+      ],
+      "wrong": [
+        "The 2026 file was not processed properly: delete it, upload it again and then test it on an earlier report",
+        "Claude is relying on general knowledge: tell it in the instructions to cite only standards in the Project's files",
+        "The Project has kept the old file in the background: create a new Project and move the current files into it"
+      ],
+      "explanation": "You have ruled out the files, the instructions and memory. The only layer that changed at the right time is the Skill, and the change concerned references. A Skill can carry its own outdated content. The 2026 file worked for months, so a processing fault doesn't fit the timing."
+    }
+  ]
+}

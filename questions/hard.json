@@ -1,0 +1,459 @@
+[
+  {
+    "objective": "1.1",
+    "question": "A manager asks Claude to draft a reply to a regulator. The prompt gives a role, the regulator's letter, the tone, a one-page limit and a past reply as an example. The draft commits the firm to a remediation date that nobody agreed to. Which addition would best have prevented this?",
+    "correct": [
+      "State which commitments are authorized, and have Claude mark any open point instead of filling it"
+    ],
+    "wrong": [
+      "Give the regulator's background and past letters, so that Claude can judge what reply is expected",
+      "Tell Claude to be accurate and to avoid any statements that could create problems for the firm",
+      "Ask for three versions of the letter, so that the manager can choose the one with the safest date"
+    ],
+    "explanation": "The prompt was well structured but gave no boundary on commitments and no rule for missing facts, so Claude filled the gap plausibly. “Be accurate” is too general to act on when Claude doesn't know what was agreed."
+  },
+  {
+    "objective": "1.2",
+    "question": "A team uses Claude to extract change-of-control clauses from 45 contracts, rank the contracts by risk and write a memo for the partners. There is time for only one thorough human checkpoint. Where should it go?",
+    "correct": [
+      "After the extraction, because every later step inherits a missed or misread clause"
+    ],
+    "wrong": [
+      "After the ranking, because that is the step where Claude applies the most judgment",
+      "After the memo, because it is the only one of the documents that the partners will see",
+      "Before the extraction, because a better prompt removes the need for any later check"
+    ],
+    "explanation": "Errors at the first step flow through everything and can't be seen later. A contract whose clause was missed simply looks low-risk in the ranking and the memo. Checking the memo can't reveal what never reached it."
+  },
+  {
+    "objective": "1.3",
+    "question": "An analyst's prompt gives the audience, format, length and full data. Claude's forecast narrative is fluent but jumps straight to a conclusion. Three rounds of extra constraints have not made the reasoning any deeper. What is the best diagnosis?",
+    "correct": [
+      "The strategy is wrong: have Claude work through drivers and scenarios first, then write"
+    ],
+    "wrong": [
+      "The constraints are too few: add further rules on depth, evidence and sentence structure",
+      "The context is missing: describe the audience and the purpose in much greater detail",
+      "The format is wrong: ask for a table in place of a narrative, then add more figures to it"
+    ],
+    "explanation": "Three failed rounds of constraints suggest the approach is wrong, not the wording. The context was already complete. Separating the analysis from the writing gives the reasoning its own step, which can also be checked."
+  },
+  {
+    "objective": "1.3",
+    "question": "In a shared Project, one user writes detailed prompts and gets strong reports. Another writes “do the usual for Delta” and gets the wrong period or account variant. The Project instructions define the report's layout but not these inputs. What is the most durable fix?",
+    "correct": [
+      "Have the instructions require an account and a period, and tell Claude to ask if either is missing"
+    ],
+    "wrong": [
+      "Have the second user copy the first user's latest prompt and change the account name in it each time",
+      "Put Delta's current reporting period in the instructions, so that “the usual” always has a clear meaning",
+      "Move the second user to a more capable model, which can infer the missing details from past reports"
+    ],
+    "explanation": "The fix should work for every user and every month. Requiring the inputs, and asking when one is missing, does that. A hard-coded period goes stale next month, and inference turns a visible gap into a silent guess."
+  },
+  {
+    "objective": "1.1",
+    "question": "A writer gives Claude three sample case studies, all about healthcare clients with gains of about 30%. She asks for one about a manufacturing client. The draft has the right structure but claims a 30% gain and refers to “patients.” What is the best change to the prompt?",
+    "correct": [
+      "Say that the samples show structure only, and supply the manufacturing client's own facts"
+    ],
+    "wrong": [
+      "Remove the samples, and describe the structure that is wanted without using any examples",
+      "Add three more healthcare samples, so that the pattern in their structure becomes clearer",
+      "Keep the prompt as it is, and correct the terms and the figure by hand in each new draft"
+    ],
+    "explanation": "The samples worked for structure but leaked their content, because their purpose wasn't stated and the real facts were missing. Dropping them loses what worked, and more of the same would strengthen the leak."
+  },
+  {
+    "objective": "2.1",
+    "question": "Claude scores two vendors on a weighted scorecard. The math is right and every score cites the proposals. Vendor B wins. Company policy makes local data storage mandatory, but the scorecard does not include it, and Vendor B does not offer it. How should the output be judged?",
+    "correct": [
+      "Not fit for purpose: it follows the scorecard, but the scorecard omits a mandatory requirement"
+    ],
+    "wrong": [
+      "Ready for use: the scoring is accurate and cited, and storage can be negotiated with the vendor",
+      "Needs a minor revision: give local storage a small weight, then recalculate both of the totals",
+      "Not fit for purpose: Claude should never be used to score competing vendors against each other"
+    ],
+    "explanation": "An output can follow its instructions perfectly and still fail the real need. A mandatory requirement is a pass/fail gate, so a small weight would still let a non-compliant vendor win."
+  },
+  {
+    "objective": "2.2",
+    "question": "A reviewer pastes a Claude-written brief into a new chat, without the sources, and asks Claude to check it. The reply says that all claims appear accurate. How much assurance does this give?",
+    "correct": [
+      "Little: without the sources, agreement between two chats is not independent confirmation"
+    ],
+    "wrong": [
+      "High: the new chat has no memory of the first draft, so its review counts as independent",
+      "Moderate: it confirms the facts, though the tone and the structure still need a human check",
+      "High, provided that the second chat used a more capable model than the one that wrote it"
+    ],
+    "explanation": "The second chat can judge only plausibility, which is the quality that makes hallucinations hard to spot. Independent confirmation needs the sources or another authoritative reference, whichever model is used."
+  },
+  {
+    "objective": "2.2",
+    "question": "A study says: “Sites with the wellness program had 18% lower absenteeism. Sites volunteered to take part.” Claude's summary says: “The program reduced absenteeism by 18%.” What is the problem?",
+    "correct": [
+      "An association has been turned into a causal claim, although the figure itself is right"
+    ],
+    "wrong": [
+      "The figure is unsupported, because the study does not contain a difference of 18%",
+      "The summary is too short, because it leaves out the number of sites in the study",
+      "There is no material problem, because the study and the summary give the same figure"
+    ],
+    "explanation": "Sites that volunteered may have differed from the start, so the study doesn't show that the program caused the gap. Checking only that the number matches would miss this. The claim around the number has to match too."
+  },
+  {
+    "objective": "2.3",
+    "question": "A team has two hours to review four Claude-assisted items before a deadline: a 20-page internal appendix, a one-paragraph safety claim in a press release, tables computed by code from validated data, and an internal agenda. Where should the review start?",
+    "correct": [
+      "The safety claim, because an error there is public, consequential and hard to undo"
+    ],
+    "wrong": [
+      "The appendix, because its twenty pages contain the largest number of possible errors",
+      "The tables, because errors in numbers are harder to notice than errors in the prose",
+      "All four in equal shares, because each of them was produced with help from Claude"
+    ],
+    "explanation": "Set priorities by consequence, not by length. The tables already have two protections, validated inputs and code. Equal shares would spend scarce time on an agenda."
+  },
+  {
+    "objective": "2.3",
+    "question": "A Claude-assisted analysis suggests that a supplier may be falsifying safety certificates. The evidence is a pattern in the dates, plausible but unverified. The analyst's manager wants to email the supplier today. What is the best course?",
+    "correct": [
+      "Escalate it internally with the evidence and its limits, and verify it before any contact"
+    ],
+    "wrong": [
+      "Email the supplier with the analysis attached, and ask them to explain the date pattern",
+      "Hold the finding back until Claude has rerun the analysis and reached the same result",
+      "Email the supplier, but describe the finding as preliminary and produced with AI help"
+    ],
+    "explanation": "This is serious enough to escalate now and uncertain enough that an accusation would be premature. Contact could harm the relationship or alert the supplier. A rerun repeats the same method, so it isn't verification, and waiting for it delays a safety concern."
+  },
+  {
+    "objective": "2.4",
+    "question": "A CFO wants to change the assumptions in a cash-flow model live during a meeting. The auditors need exact, reproducible base figures in a file. Which set of outputs meets both needs?",
+    "correct": [
+      "Code-executed base figures in a spreadsheet file, plus an interactive Artifact built from them"
+    ],
+    "wrong": [
+      "An interactive Artifact on its own, since the auditors can take screenshots of the base figures",
+      "An inline table in the chat, which Claude updates as the CFO calls out each new assumption",
+      "A spreadsheet of figures that Claude wrote out directly, plus a document that explains the method"
+    ],
+    "explanation": "There are two needs here, so two formats, both drawing on one computed base. A spreadsheet is the right container, but if the figures were written directly and not calculated, they aren't exact or reproducible."
+  },
+  {
+    "objective": "2.1",
+    "question": "For a promotion panel, Claude summarizes interview notes as “Several colleagues find her abrasive.” The notes contain one comment, from one colleague, who called her “direct.” Which two problems should the reviewer identify?",
+    "correct": [
+      "It overstates the evidence by turning one comment into several",
+      "It swaps neutral wording for a loaded term that may carry bias"
+    ],
+    "wrong": [
+      "It is too brief, because panels usually expect longer summaries",
+      "It should have named the colleague so the panel could follow up",
+      "It uses the present tense, although the interviews are now over"
+    ],
+    "explanation": "The summary inflates both the amount of evidence and its tone, and either could unfairly affect a decision about a person. Length, tense and naming the source aren't accuracy problems."
+  },
+  {
+    "objective": "3.1",
+    "question": "A legal operations team wants everyone to follow the same 12-step NDA checklist. The fallback clauses sit in a Drive document that the lawyers edit weekly. Details of each deal must stay separate. Which setup is best?",
+    "correct": [
+      "A shared Skill for the checklist, a connector for the clauses and a Project for each deal"
+    ],
+    "wrong": [
+      "One Project that holds the checklist, the clauses and all the deals, so it is all in one place",
+      "A Skill that holds the checklist and a copy of the clauses, used in ordinary chats for each deal",
+      "A Project for each deal, with the checklist and the clauses pasted into each one's instructions"
+    ],
+    "explanation": "Each requirement maps to a layer: a common procedure to a Skill, a changing source to a connector and separation to Projects. Copying the clauses into a Skill or into instructions makes them stale within a week."
+  },
+  {
+    "objective": "3.2",
+    "question": "A team tested two model tiers on 500 real tickets. The fast tier matched human labels 96% of the time and the top tier 97%. A person confirms every label before anyone acts on it. Volume is 10,000 tickets a month, and cost matters. The lead wants the top tier “to be safe.” What is the best advice?",
+    "correct": [
+      "Choose the fast tier: the measured gap is small, and the human check limits the risk"
+    ],
+    "wrong": [
+      "Choose the top tier: any gain in accuracy justifies the cost when the volume is this high",
+      "Choose the top tier: test results on real tickets cannot justify using a smaller model",
+      "Choose the fast tier: classification tasks never benefit from a more capable model"
+    ],
+    "explanation": "The decision should rest on measured quality, the consequence of error and cost. All three favor the fast tier here. The other fast-tier option reaches the same choice through a false general rule, and a harder classification task could well need the capable tier."
+  },
+  {
+    "objective": "3.2",
+    "question": "A Project gives wrong answers about the company's return policy because the current policy was never added to it. A colleague suggests raising the effort level and moving to the top tier. What is the best response?",
+    "correct": [
+      "Neither will help: the facts are missing, so add the current policy to the Project"
+    ],
+    "wrong": [
+      "Raise the effort only: more reasoning lets Claude work out what the policy says now",
+      "Do both: the top tier is more likely to have learned the company's return policy",
+      "Change the tier only: a newer model brings its knowledge of internal policy up to date"
+    ],
+    "explanation": "Tier and effort change how well Claude reasons over what it has. They can't supply internal facts it was never given. More reasoning without the source may only make a wrong answer more convincing."
+  },
+  {
+    "objective": "3.3",
+    "question": "An assistant supports two executives in general chats with memory on. One executive's travel preferences keep appearing in the other's itineraries. Next week she also has a one-off confidential discussion, permitted by policy, that should not be remembered. What is the best setup?",
+    "correct": [
+      "A Project with its own memory for each executive, cleaned-up saved memory, and incognito for the one-off"
+    ],
+    "wrong": [
+      "Incognito chats for all of her work from now on, so that no preference can cross between the executives",
+      "One Project for both executives, with instructions that name each of them, and a normal chat for the one-off",
+      "Memory turned off for good, with both executives' preferences pasted into each prompt that she writes"
+    ],
+    "explanation": "Separate Projects isolate the two streams, editing memory removes the existing mix-up, and incognito suits the one-off. Giving up memory everywhere solves the bleed but loses the continuity she needs."
+  },
+  {
+    "objective": "3.3",
+    "question": "A researcher is midway through an analysis in a chat. The output is still accurate, and the next step depends on detailed reasoning from the last few turns. A colleague says she should always start a new chat for each step. What is the best decision?",
+    "correct": [
+      "Stay: the recent reasoning is needed, and there is no sign that quality is slipping"
+    ],
+    "wrong": [
+      "Restart: a new chat always outperforms an existing one, whatever the state of the work",
+      "Restart: memory carries over detailed reasoning in full, so nothing would be lost by it",
+      "Stay: a chat has no practical limits, so there is never a need to summarize or restart"
+    ],
+    "explanation": "Restart when context is cluttered, contradictory or no longer relevant. None of that applies here, and a restart would discard what the next step needs. The other “stay” option is wrong, because long chats do eventually need summarizing or restarting."
+  },
+  {
+    "objective": "4.1",
+    "question": "An executive asks where the “2.3x” in a strategy paper came from. Nobody can say. It first appeared when Claude combined cited research and code-based analysis into the final text. Which change to the workflow would best prevent this?",
+    "correct": [
+      "Let the final synthesis use only figures logged earlier with their source or calculation"
+    ],
+    "wrong": [
+      "Have the final synthesis run on the most capable model at the highest level of effort",
+      "Ask Claude to add a general bibliography at the end of the finished strategy paper",
+      "Have the analyst read the final synthesis twice before it is sent to the executives"
+    ],
+    "explanation": "The number entered at a step with no link to evidence. Limiting synthesis to logged figures makes every number traceable by design. A general bibliography doesn't tie a particular figure to a source, and rereading won't reveal a plausible invention."
+  },
+  {
+    "objective": "4.2",
+    "question": "Claude recommends refunds and a person approves each one. After three months, approvers accept 99.8% of recommendations, in four seconds on average. An audit finds that 6% of the recommendations were wrong. What is the best conclusion?",
+    "correct": [
+      "The review is only nominal: redesign it so that approvers check evidence on risky cases"
+    ],
+    "wrong": [
+      "The approvers are redundant: remove the step, because they agree with Claude anyway",
+      "The model is at fault: move to a higher tier, and leave the approval step as it is",
+      "The workload is at fault: add approvers, so that each one handles fewer approvals"
+    ],
+    "explanation": "A human in the loop protects nobody if the human isn't really reviewing. Near-total agreement against a 6% error rate shows rubber-stamping. A better model may lower the error rate, but the control would still be empty."
+  },
+  {
+    "objective": "4.2",
+    "question": "A school wants Claude's help with individual learning plans. The plans are legally binding once signed, depend on input from families and affect each child for a year. Which allocation is best?",
+    "correct": [
+      "Claude drafts goal options from the teacher's notes; teacher and family decide; the teacher signs"
+    ],
+    "wrong": [
+      "Claude writes and finalizes the plan; the teacher signs it; the family may ask for changes later",
+      "Claude interviews the family by chat and sets the goals; the teacher checks the plan's formatting",
+      "The teacher writes the whole plan; Claude is not used at all, because the plan is legally binding"
+    ],
+    "explanation": "Drafting options is reversible and reviewable, so it can be delegated. Deciding and signing carry judgment, relationships and accountability, so they stay with people. A binding final document doesn't rule out help with early drafts."
+  },
+  {
+    "objective": "4.3",
+    "question": "An expert's monthly Claude workflow always worked well. After the handover, her colleague's results are poor. It turns out that the expert had been quietly fixing an error in step 3 every month. What is the best fix?",
+    "correct": [
+      "Write the hidden correction into the workflow as an explicit step with its own check"
+    ],
+    "wrong": [
+      "Give the colleague the expert's old chats, so that they can see how it used to be handled",
+      "Have the expert keep running step 3, and let the colleague take over the remaining steps",
+      "Rerun step 3 on more capable models until its output no longer seems to need correction"
+    ],
+    "explanation": "A workflow can be handed over only when its tacit knowledge is written down and checked. Old chats wouldn't show a fix made outside them, and keeping the expert on step 3 preserves the dependency."
+  },
+  {
+    "objective": "4.3",
+    "question": "A monthly compliance report built on a Skill is being rolled out from one team to eight regions. Which two measures do the most to keep the reports consistent over time?",
+    "correct": [
+      "One named owner who approves and versions changes to the Skill",
+      "A fixed set of test inputs that is rerun after every change"
+    ],
+    "wrong": [
+      "Freedom for every region to edit its own copy of the Skill",
+      "A yearly email that reminds the regions to follow the process",
+      "A rule that every region must use the highest effort setting"
+    ],
+    "explanation": "Consistency over time needs controlled change and a way to detect when a change breaks something. Regional copies drift apart, and neither effort settings nor reminders control what the Skill says."
+  },
+  {
+    "objective": "4.4",
+    "question": "A sponsor wants a slide that says, “Claude reads all of our documents and guarantees compliant answers.” In fact, a connector reaches only the sources each user is allowed to open, and staff review the answers. Which replacement is best?",
+    "correct": [
+      "“Claude drafts answers from connected sources each user can open, and staff verify them.”"
+    ],
+    "wrong": [
+      "“Claude reads all of our documents, and its answers are compliant in nearly every case.”",
+      "“Claude can make errors of any kind, so its answers should not be used for compliance work.”",
+      "“Claude learns our compliance rules over time, so the need for staff review will disappear.”"
+    ],
+    "explanation": "The accurate version corrects both claims: the scope of access and the guarantee. “Nearly every case” is still an unsupported promise about documents Claude may not reach, and the cautious version understates a useful, supervised process."
+  },
+  {
+    "objective": "4.4",
+    "question": "In a pilot, drafting time for a monthly report fell from 10 hours to 6, and review time rose from 4 hours to 5. How should the result be reported to leadership?",
+    "correct": [
+      "A net saving of 3 hours, or about 21%, with human review still a necessary part"
+    ],
+    "wrong": [
+      "A saving of 40%, because drafting is the task that Claude was brought in to support",
+      "A saving of 15%, which is the 40% gain in drafting less the 25% increase in review",
+      "No clear benefit, because the increase in review time shows the drafts are unreliable"
+    ],
+    "explanation": "Total time fell from 14 hours to 11, which is 3 of 14, or about 21%. Quoting only drafting overstates the gain. Percentages with different bases can't be subtracted. More review time is an expected cost of using drafts responsibly."
+  },
+  {
+    "objective": "5.1",
+    "question": "An agency has a Project for a client. The client launches a sub-brand with the same product facts but a very different tone. The two tones must never blend, and a different team will build up its own working context. Which setup is best?",
+    "correct": [
+      "A separate Project with its own tone rules, with both Projects drawing on one facts source"
+    ],
+    "wrong": [
+      "The existing Project with both tones in its instructions, and users naming the brand in prompts",
+      "The existing Project unchanged, so that memory learns the new tone from the team's corrections",
+      "A separate Project with its own tone rules and its own edited copy of the product fact sheets"
+    ],
+    "explanation": "Isolate what must differ, and share what must match. A second Project keeps tone and working memory apart, and a single facts source avoids two copies that drift. Naming the brand in prompts still leaves both tones in one shared context."
+  },
+  {
+    "objective": "5.2",
+    "question": "A Drive connector keeps returning drafts and outdated files, because the connected folder includes years of archives. The content changes daily, so the team cannot switch to manual uploads. What is the best fix?",
+    "correct": [
+      "Point the workflow at a curated folder of approved, current files that has a named owner"
+    ],
+    "wrong": [
+      "Switch to a weekly upload of the whole folder, so that the team controls what Claude sees",
+      "Tell Claude in the instructions to prefer any documents that look as if they are final",
+      "Connect several more sources, so that current documents outnumber the archived ones"
+    ],
+    "explanation": "The connector is the right choice, but its scope is wrong. Curation at the source, with an owner to maintain it, removes the noise and keeps the content live. “Looks final” is a guess, and a weekly upload is stale by the next day."
+  },
+  {
+    "objective": "5.3",
+    "question": "A Project's instructions have grown to 3,000 words of standing rules, product facts, procedures and one-off requests from past deadlines. Claude now misses key rules. What is the best fix?",
+    "correct": [
+      "Keep the standing rules, move facts to knowledge and procedures to Skills, and delete the one-offs"
+    ],
+    "wrong": [
+      "Keep all of the text, and put the key rules in capital letters at both the start and the end of it",
+      "Cut the text down to its first 500 words, because the earliest rules are likely to be the essential ones",
+      "Move the whole text into an uploaded file, and have the instructions tell Claude to read that file"
+    ],
+    "explanation": "The instructions are doing the work of several layers. Sorting each item into the right one leaves a short set of rules that Claude can follow. Moving the same tangle into a file only relocates it."
+  },
+  {
+    "objective": "5.4",
+    "question": "Since the 3rd, every user of a Project has had wrong totals in quotes. One user, Marta, also gets an oddly informal tone that nobody else sees. The Project's instructions and knowledge are unchanged. The Skill that calculates quotes was updated on the 3rd. What is the best diagnosis?",
+    "correct": [
+      "Two causes: the updated Skill affects everyone, and Marta's own memory or settings affect her tone"
+    ],
+    "wrong": [
+      "One cause: the updated Skill changed the calculations, and also changed the tone for some of its users",
+      "One cause: the Project instructions have degraded over time, and need to be rewritten from scratch",
+      "Two causes: outdated knowledge affects the calculations, and the model tier affects Marta's tone"
+    ],
+    "explanation": "Use scope and timing. A problem for everyone that starts on the update date points to the shared Skill. A problem for one person points to something personal, such as memory or her own instructions. Unchanged layers don't explain a sudden shift."
+  },
+  {
+    "objective": "5.4",
+    "question": "A team finds that an outdated knowledge file caused wrong answers in its Project and replaces the file. What is the best way to confirm that performance is restored?",
+    "correct": [
+      "Rerun earlier requests that have known correct answers, and compare the new results"
+    ],
+    "wrong": [
+      "Ask Claude whether it is now using the updated file, and keep a record of its reply",
+      "Watch for complaints during the next month, and treat silence as a confirmation",
+      "Run one new request, and check that the answer reads well and sounds confident"
+    ],
+    "explanation": "A fix is confirmed by testing against known answers. Claude's own report, a lack of complaints and a confident tone aren't evidence that the answers are right."
+  },
+  {
+    "objective": "6.1",
+    "question": "A city agency proposes two uses of Claude: (i) summarizing public comments for staff, and (ii) ranking residents' hardship applications, with approvals and denials issued automatically. How should these be classified?",
+    "correct": [
+      "The first is appropriate with checks; the second, as designed, is not, and needs human decisions"
+    ],
+    "wrong": [
+      "Both are appropriate with safeguards, as long as the residents are told that AI has been used",
+      "Both are inappropriate, because a public agency cannot use AI on anything that residents submit",
+      "The first is inappropriate, as comments are personal; the second is fine, as its criteria are fixed"
+    ],
+    "explanation": "Classify each use by its stakes and design. Summaries can be checked by staff. Automatic denials of essential support remove human judgment from a high-impact decision, and telling residents about the AI doesn't put it back."
+  },
+  {
+    "objective": "6.2",
+    "question": "A team wants to find patterns in complaint texts and order amounts. Policy allows confidential data in the approved Claude workspace if it is minimized, but bans health information. Some of the complaints mention medical conditions. What is the best approach?",
+    "correct": [
+      "Keep only the needed fields, screen the texts for health details before upload, then analyze"
+    ],
+    "wrong": [
+      "Upload the full export to the approved workspace, since the policy allows confidential data there",
+      "Upload the full export, and have Claude strip out the health details as the first step of the analysis",
+      "Cancel the project, since a dataset that contains any health details can never be used for analysis"
+    ],
+    "explanation": "Both conditions have to be met before the upload: minimize the fields and remove the banned content, including from free text. Having Claude strip it afterward means the prohibited data was already shared. Canceling ignores a compliant route."
+  },
+  {
+    "objective": "6.2",
+    "question": "A colleague says it is fine to paste restricted client data into an incognito chat, because “nothing gets saved.” Company policy prohibits entering such data into AI tools. Which reply is most accurate?",
+    "correct": [
+      "Incognito keeps a chat out of history and memory, but it does not make prohibited data permitted"
+    ],
+    "wrong": [
+      "Incognito is enough for this, as long as the window is closed as soon as the work has been finished",
+      "Incognito is enough for data about clients, but not for data about the company's own employees",
+      "Incognito makes no difference of any kind, because such chats are saved to memory like the others"
+    ],
+    "explanation": "Incognito controls what appears in your history and memory. It isn't an exemption from policy, and the data is still sent and can be retained for a period. It's also wrong to say that incognito makes no difference, because those chats do stay out of memory."
+  },
+  {
+    "objective": "6.3",
+    "question": "An audit finds that 30% of staff put client data into personal AI accounts. The policy clearly forbids it, and everyone has passed the training. Staff say that access to the approved tool takes three weeks. What is the best corrective action?",
+    "correct": [
+      "Speed up access to the approved tool, and enforce the existing rule in the meantime"
+    ],
+    "wrong": [
+      "Repeat the training for all staff, because the audit shows that it was not understood",
+      "Rewrite the policy in clearer terms, because staff follow the rules that they understand",
+      "Allow personal accounts until access improves, because the delay is the company's fault"
+    ],
+    "explanation": "This is neither a policy gap nor a training gap. Staff know the rule and work around an obstacle. Remove the obstacle and keep protecting client data until it is gone."
+  },
+  {
+    "objective": "6.3",
+    "question": "A research report includes vivid quotes that Claude composed by blending themes from real interviews. They are presented as the words of individual participants. The themes are accurate. What should the team do?",
+    "correct": [
+      "Remove them or label them clearly as composites, since readers will take them as real quotes"
+    ],
+    "wrong": [
+      "Keep them as they are, since they reflect themes that real participants raised in the interviews",
+      "Keep them, and add a general line saying that AI tools were used in preparing the report",
+      "Keep them, but remove all the participants' names, since unnamed quotes cannot mislead anyone"
+    ],
+    "explanation": "Accurate themes don't make invented quotations genuine. The transparency failure is specific, so the fix has to be specific. A general AI disclosure wouldn't tell readers that the quotes were never spoken."
+  },
+  {
+    "objective": "6.1",
+    "question": "A popular third-party Skill would solve an urgent problem. Its description looks harmless, but a review finds a script that sends files to an external address. What is the best decision?",
+    "correct": [
+      "Block its use, refer it to security, and find or build an approved Skill for the task"
+    ],
+    "wrong": [
+      "Use it only with files that seem harmless, until a formal review can be arranged",
+      "Use it, but tell Claude in the prompt not to send any files to outside addresses",
+      "Use it, since wide adoption suggests that other organizations have checked the script"
+    ],
+    "explanation": "The script's behavior matters more than its description, popularity or your deadline. An instruction in a prompt is not a reliable control over what a script does, and a “harmless” file is a guess made under pressure."
+  }
+]
