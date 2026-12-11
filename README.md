@@ -19,6 +19,7 @@ Timed practice for the **Claude Certified Associate – Foundations (CCAO-F)** e
 - Score by domain, seconds per question and a filter for the questions you missed
 - Questions and answers in a new order on every attempt
 - Progress saved in your browser, so you can close the page and resume on the same device
+- Reset one test, or all your progress, from the start page
 - Works on phones and in dark mode
 
 | During a test | After you submit |
